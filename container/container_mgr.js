@@ -24,7 +24,6 @@ class JsItemMapProperty{
 class JsItemMap extends JsItemMapProperty{}
 const gbdta= new JsItemMap();
 
-console.log(gbdta);
 class DataEventAttribute{
     /** @type {string | null} */current=null;
 	/** @type {string | null} */previous=null;
