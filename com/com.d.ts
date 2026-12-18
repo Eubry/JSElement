@@ -104,29 +104,17 @@ declare global {
 
     namespace is {
         function a(type: string, object: unknown | Callable): boolean;
-        /** Checks whether a value is an HTML element. */
         function Html(object: unknown): object is HTMLElement;
-        /** Checks whether a value is a boolean. */
         function Boolean(object: unknown): object is boolean;
-        /** Checks whether a value is a string. */
         function String(object: unknown): object is string;
-        /** Checks whether a value is a number. */
         function Number(object: unknown): object is number;
-        /** Checks whether a value is an array. */
         function Array(object: object): object is unknown[];
-        /** Checks whether a value is an object. */
         function Object(object: unknown): object is object;
-        /** Checks whether a value is a Map. */
         function Map(object: unknown): object is Map<unknown, unknown>;
-        /** Checks whether a value is a function. */
         function Function(object: unknown): object is Callable;
-        /** Checks whether a value is a regular expression. */
         function RegExp(object: object): object is RegExp;
-        /** Checks whether a value is a CSS style rule. */
         function CSSStyleRule(object: unknown): object is CSSStyleRule;
-        /** Checks whether a value is a CSS property rule. */
         function CssPropertyRule(object: unknown): object is CSSPropertyRule;
-        /** Checks whether a value is a CSS style declaration. */
         function CSSStyleDeclaration(
             object: unknown
         ): object is CSSStyleDeclaration;
