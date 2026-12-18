@@ -1,46 +1,55 @@
-declare class is {
-    /** Validates an object's constructor name or common function type. */
-    static a(
-        type: string,
-        object: unknown | Callable
-    ): boolean;
-    /** Checks whether a value is an HTML element. */
-    static Html(object: unknown): object is HTMLElement;
-    /** Checks whether a value is a boolean. */
-    static Boolean(object: unknown): object is boolean;
-    /** Checks whether a value is a string. */
-    static String(object: unknown): object is string;
-    /** Checks whether a value is a number. */
-    static Number(object: unknown): object is number;
-    /** Checks whether a value is an array. */
-    static Array(object: object): object is unknown[];
-    /** Checks whether a value is an object. */
-    static Object(object: unknown): object is object;
-    /** Checks whether a value is a Map. */
-    static Map(object: unknown): object is Map<unknown, unknown>;
-    /** Checks whether a value is a function. */
-    static Function(object: unknown): object is Callable;
-    /** Checks whether a value is a regular expression. */
-    static RegExp(object: object): object is RegExp;
-    /** Checks whether a value is a CSS style rule. */
-    static CSSStyleRule(object: unknown): object is CSSStyleRule;
-    /** Checks whether a value is a CSS property rule. */
-    static CssPropertyRule(object: unknown): object is CSSPropertyRule;
-    /** Checks whether a value is a CSS style declaration. */
-    static CSSStyleDeclaration(
-        object: unknown
-    ): object is CSSStyleDeclaration;
+/**
+ *@author Eubry Gomez
+ *@version 1.0.0
+ *@class is
+ *@description Class to check if an object is of a specific type.
+ *@example is.Number(12); //It returns True
+ * is.Number("Hello") //It returns False
+*/
+declare class IsProvider {
+    /**
+     * Checks whether a value is of the specified type.
+     *
+     * @static
+     * @param {string} type
+     * @param {unknown | Callable} object
+     * @returns {boolean}
+     */
+    static a(type: string, object: unknown | Callable): boolean;
+    /** Checks whether a value is an HTML element. @param {unknown} object @returns {object is HTMLElement} */ static Html(object: unknown): object is HTMLElement;
+    /** Checks whether a value is a boolean @param {unknown} object @returns {object is Boolean} */ static Boolean(object: unknown): object is boolean;
+    /** Checks whether a value is a string @param {unknown} object @returns {object is String} */ static String(object: unknown): object is string;
+    /** Checks whether a value is a number @param {unknown} object @returns {object is Number} */ static Number(object: unknown): object is number;
+    /** Checks whether a value is an array @param {object} object @returns {object is Array<*>} */ static Array(object: object): object is Array<any>;
+    /** Checks whether a value is an object @param {unknown} object @returns {object is object} */ static Object(object: unknown): object is object;
+    /** Checks whether a value is a Map @param {unknown} object @returns {object is Map<*,*>} */ static Map(object: unknown): object is Map<any, any>;
+    /** Checks whether a value is a function @param {unknown} object @returns {object is Callable} */ static Function(object: unknown): object is Callable;
+    /** Checks whether a value is a regular expression @param {object} object @returns {object is RegExp} */ static RegExp(object: object): object is RegExp;
+    /** Checks whether a value is a CSS style rule @param {unknown} object @returns {object is CSSStyleRule} */ static CSSStyleRule(object: unknown): object is CSSStyleRule;
+    /** Checks whether a value is a CSS property rule. @param {unknown} object @returns {object is CSSPropertyRule} */ static CssPropertyRule(object: unknown): object is CSSPropertyRule;
+    /** Checks whether a value is a CSS style declaration. @param {unknown} object @returns {object is CSSStyleDeclaration} */ static CSSStyleDeclaration(object: unknown): object is CSSStyleDeclaration;
 }
-
-declare class Com {}
-
-declare function rgba(
-    r: number,
-    g: number,
-    b: number,
-    a?: number
-): string;
-declare function rgb(r: number, g: number, b: number): string;
+/** Global utility object class.*/
+declare class ComProvider {
+}
+/**
+ * Returns a CSS color string in the RGBA format.
+ * @param {number} r - The red component (0-255).
+ * @param {number} g - The green component (0-255).
+ * @param {number} b - The blue component (0-255).
+ * @param {number} a - The alpha component (0-1).
+ * @returns {string} The CSS RGBA color string.
+ */
+export function rgba(r: number, g: number, b: number, a?: number): string;
+/**
+ * Returns a CSS color string in the RGB format.
+ * @param {number} r - The red component (0-255).
+ * @param {number} g - The green component (0-255).
+ * @param {number} b - The blue component (0-255).
+ * @returns {string} The CSS RGB color string.
+ */
+export function rgb(r: number, g: number, b: number): string;
+export { IsProvider as Is, ComProvider as Com };
 
 declare global {
     type RuleValue = string | number;
@@ -102,33 +111,13 @@ declare global {
         | 'webkitfullscreenchange' | 'webkitfullscreenerror'
         | 'webkittransitionend' | 'wheel';
 
-    namespace is {
-        function a(type: string, object: unknown | Callable): boolean;
-        function Html(object: unknown): object is HTMLElement;
-        function Boolean(object: unknown): object is boolean;
-        function String(object: unknown): object is string;
-        function Number(object: unknown): object is number;
-        function Array(object: object): object is unknown[];
-        function Object(object: unknown): object is object;
-        function Map(object: unknown): object is Map<unknown, unknown>;
-        function Function(object: unknown): object is Callable;
-        function RegExp(object: object): object is RegExp;
-        function CSSStyleRule(object: unknown): object is CSSStyleRule;
-        function CssPropertyRule(object: unknown): object is CSSPropertyRule;
-        function CSSStyleDeclaration(
-            object: unknown
-        ): object is CSSStyleDeclaration;
-    }
-
-    namespace Com {
-        namespace type {
-            export {}
-        }
-    }
+    interface IsGlobal {}
+    var is: typeof import('./com.js').Is & IsGlobal;
+    class Com {}
 
     interface Window {
         /** Global type-checking utility. */
-        is: typeof is;
+        is: typeof import('./com.js').Is & IsGlobal;
         /** Global JSElement composition API. */
         Com: typeof Com;
         /** Creates an RGBA color string. */
@@ -137,4 +126,3 @@ declare global {
         rgb: typeof rgb;
     }
 }
-export { is, Com, rgba, rgb };

@@ -11,13 +11,19 @@ import StyleManager from './style/style_mgr.js';
 
 declare global {
     /** Library-specific type-checking extensions. */
-    namespace is {
-        function JsTag(object: unknown): object is JsTag;
-        function JsButton(object: unknown): object is JsButton;
-        function JsPanel(object: unknown): object is JsPanel;
-        function DataElement(object: unknown): object is DataElement;
-        function DataEvent(object: unknown): object is DataEvent;
-        function ElementAttribute(object: unknown): object is ElementAttribute;
+    interface IsGlobal {
+        /** Checks whether a value is a JsTag. */
+        JsTag(object: unknown): object is JsTag;
+        /** Checks whether a value is a JsButton. */
+        JsButton(object: unknown): object is JsButton;
+        /** Checks whether a value is a JsPanel. */
+        JsPanel(object: unknown): object is JsPanel;
+        /** Checks whether a value is a DataElement. */
+        DataElement(object: unknown): object is DataElement;
+        /** Checks whether a value is a DataEvent. */
+        DataEvent(object: unknown): object is DataEvent;
+        /** Checks whether a value is an ElementAttribute. */
+        ElementAttribute(object: unknown): object is ElementAttribute;
     }
 
     /** Library-specific JSElement composition members. */

@@ -6,7 +6,7 @@
  *@example is.Number(12); //It returns True
  * is.Number("Hello") //It returns False
 */
-class is{
+class IsProvider{
 	constructor(){}
 	
 	/**
@@ -41,7 +41,7 @@ class is{
 }
 
 /** Global utility object class.*/
-class Com{
+class ComProvider{
 	constructor(){}
 }
 
@@ -64,6 +64,6 @@ const rgba=(r,g,b,a=1)=>"rgba("+r+","+g+","+b+","+a+")";
 const rgb=(r,g,b)=>"rgb("+r+","+g+","+b+")";
 window.rgba = rgba;
 window.rgb = rgb;
-window.is = /** @type {typeof window.is} */ (/** @type {unknown} */ (is));
-window.Com = /** @type {typeof window.Com} */ (/** @type {unknown} */ (Com));
-export { is, Com, rgba, rgb };
+window.is = /** @type {typeof window.is} */ (/** @type {unknown} */ (IsProvider));
+window.Com = /** @type {typeof window.Com} */ (/** @type {unknown} */ (ComProvider));
+export { IsProvider as Is, ComProvider as Com, rgba, rgb };
