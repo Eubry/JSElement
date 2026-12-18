@@ -67,21 +67,14 @@ declare class StrgTool{
     event(element: JsBase): DataEvent | null;
     del(element: JsBase): boolean;
 }
-/** Represents a storage element, which extends the storage tool with additional capabilities. */
+/** Storage manager utility class. */
 declare class ContainerManager extends StrgTool {}
-
-declare global {
-	namespace Com {
-		const Container: typeof ContainerManager;
-	}
-	namespace is {
-		function DataElement(object: unknown): object is DataElement;
-		function DataEvent(object: unknown): object is DataEvent;
-	}
-}
 
 /** Storage element manager. */
 export declare const strgElem: ContainerManager;
+/** Container manager. */
 export default ContainerManager;
+/** Container manager exports */
 export { DataEvent, DataElement };
+/** Event function types */
 export type { EventFunction, EventFunctionMap, EventCollection };

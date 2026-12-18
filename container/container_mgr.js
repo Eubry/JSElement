@@ -155,12 +155,7 @@ class StrgTool{
 /** Storage element management class.*/
 class ContainerManager extends StrgTool{constructor(){super();}}
 const strgElem = new ContainerManager();
-/** Checks if the given object is a DataElement @param {unknown} object @returns {object is DataElement} */
-is.DataElement=object=>is.a("DataElement",object);
-/** Checks if the given object is a DataEvent @param {unknown} object @returns {object is DataEvent} */
-is.DataEvent=object=>is.a("DataEvent",object);
-/** Storage element management class. */
-Com.Container= ContainerManager;
+
 export default ContainerManager;
 export { 
 	DataEvent, 
