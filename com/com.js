@@ -10,7 +10,7 @@ class is{
 	constructor(){}
 	
 	/**
-	 * Method to validate a data type
+	 * Checks whether a value is of the specified type.
 	 *
 	 * @static
 	 * @param {string} type 
@@ -26,18 +26,18 @@ class is{
 		);
 		return res;
 	}
-	/** Checks if the given object is an HTML element. @param {unknown} object @returns {object is HTMLElement} */static Html(object){return this.a("Html",object);}
-	/** Checks if the given object is a boolean @param {unknown} object @returns {object is Boolean} */static Boolean(object){return this.a("Boolean",object);}
-	/** Checks if the given object is a string @param {unknown} object @returns {object is String} */static String(object){return this.a("String",object);}
-	/** Checks if the given object is a number @param {unknown} object @returns {object is Number} */static Number(object){return this.a("Number",object);}
-	/** Checks if the given object is an array @param {object} object @returns {object is Array<*>} */static Array(object){return this.a("Array",object);}
-	/** Checks if the given object is an object @param {unknown} object @returns {object is object} */static Object(object){return this.a("Object",object);}
-	/** Checks if the given object is a Map @param {unknown} object @returns {object is Map<*,*>} */static Map(object){return this.a("Map",object);}
-	/** Checks if the given object is a function @param {unknown} object @returns {object is Callable} */static Function(object){return this.a("Function",object);}
-	/** Checks if the given object is a regular expression @param {object} object @returns {object is RegExp} */static RegExp(object){return this.a("RegExp",object);}
-	/** Checks if the given object is a CSS style rule @param {unknown} object @returns {object is CSSStyleRule} */static CSSStyleRule(object){return this.a("CSSStyleRule",object);}
-	/** Checks if the given object is a CSS property rule. @param {unknown} object @returns {object is CSSPropertyRule} */static CssPropertyRule(object){return this.a("CSSPropertyRule",object);}
-	/** Checks if the given object is a CSS style declaration. @param {unknown} object @returns {object is CSSStyleDeclaration} */static CSSStyleDeclaration(object){return this.a("CSSStyleDeclaration",object);}
+	/** Checks whether a value is an HTML element. @param {unknown} object @returns {object is HTMLElement} */static Html(object){return this.a("Html",object);}
+	/** Checks whether a value is a boolean @param {unknown} object @returns {object is Boolean} */static Boolean(object){return this.a("Boolean",object);}
+	/** Checks whether a value is a string @param {unknown} object @returns {object is String} */static String(object){return this.a("String",object);}
+	/** Checks whether a value is a number @param {unknown} object @returns {object is Number} */static Number(object){return this.a("Number",object);}
+	/** Checks whether a value is an array @param {object} object @returns {object is Array<*>} */static Array(object){return this.a("Array",object);}
+	/** Checks whether a value is an object @param {unknown} object @returns {object is object} */static Object(object){return this.a("Object",object);}
+	/** Checks whether a value is a Map @param {unknown} object @returns {object is Map<*,*>} */static Map(object){return this.a("Map",object);}
+	/** Checks whether a value is a function @param {unknown} object @returns {object is Callable} */static Function(object){return this.a("Function",object);}
+	/** Checks whether a value is a regular expression @param {object} object @returns {object is RegExp} */static RegExp(object){return this.a("RegExp",object);}
+	/** Checks whether a value is a CSS style rule @param {unknown} object @returns {object is CSSStyleRule} */static CSSStyleRule(object){return this.a("CSSStyleRule",object);}
+	/** Checks whether a value is a CSS property rule. @param {unknown} object @returns {object is CSSPropertyRule} */static CssPropertyRule(object){return this.a("CSSPropertyRule",object);}
+	/** Checks whether a value is a CSS style declaration. @param {unknown} object @returns {object is CSSStyleDeclaration} */static CSSStyleDeclaration(object){return this.a("CSSStyleDeclaration",object);}
 }
 
 /** Global utility object class.*/

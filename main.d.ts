@@ -12,20 +12,12 @@ import StyleManager from './style/style_mgr.js';
 declare global {
     /** Library-specific type-checking extensions. */
     namespace is {
-        /** Checks whether a value is a JsTag. */
         function JsTag(object: unknown): object is JsTag;
-        /** Checks whether a value is a JsButton. */
         function JsButton(object: unknown): object is JsButton;
-        /** Checks whether a value is a JsPanel. */
         function JsPanel(object: unknown): object is JsPanel;
-        /** Checks whether a value is a DataElement. */
         function DataElement(object: unknown): object is DataElement;
-        /** Checks whether a value is a DataEvent. */
         function DataEvent(object: unknown): object is DataEvent;
-        /** Checks whether a value is an ElementAttribute. */
-        function ElementAttribute(
-            object: unknown
-        ): object is ElementAttribute;
+        function ElementAttribute(object: unknown): object is ElementAttribute;
     }
 
     /** Library-specific JSElement composition members. */
