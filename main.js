@@ -3,7 +3,7 @@ import './com/com.js';
 import ContainerManager from './container/container_mgr.js';
 import StyleManager from './style/style_mgr.js';
 import { JsTag, JsPanel, JsButton } from './element/element_type.js';
-export * from './barrel.js';
+export * from './api/index.js';
 /**
  * @import { DataElement, DataEvent } from './container/container_mgr.js';
  * @import { ElementAttribute } from './creator/creator_mgr.js';

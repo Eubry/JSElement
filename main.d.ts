@@ -41,4 +41,4 @@ declare global {
     }
 }
 
-export * from './barrel.js';
+export * from './api/index.js';
