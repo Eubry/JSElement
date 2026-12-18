@@ -10,31 +10,19 @@ import type {
 import StyleManager from './style/style_mgr.js';
 
 declare global {
-    /** Library-specific type-checking extensions. */
     interface IsGlobal {
-        /** Checks whether a value is a JsTag. */
         JsTag(object: unknown): object is JsTag;
-        /** Checks whether a value is a JsButton. */
         JsButton(object: unknown): object is JsButton;
-        /** Checks whether a value is a JsPanel. */
         JsPanel(object: unknown): object is JsPanel;
-        /** Checks whether a value is a DataElement. */
         DataElement(object: unknown): object is DataElement;
-        /** Checks whether a value is a DataEvent. */
         DataEvent(object: unknown): object is DataEvent;
-        /** Checks whether a value is an ElementAttribute. */
         ElementAttribute(object: unknown): object is ElementAttribute;
     }
 
-    /** Library-specific JSElement composition members. */
     namespace Com {
-        /** Container manager constructor. */
         const Container: typeof ContainerManager;
-        /** Main style manager instance. */
         const Style: StyleManager;
-        /** Main document body wrapper. */
         const body: JsTag;
-        /** Available JSElement constructors. */
         const Element: {
             JsTag: typeof JsTag;
             JsPanel: typeof JsPanel;
@@ -53,12 +41,4 @@ declare global {
     }
 }
 
-export {
-    ContainerManager,
-    StyleManager,
-    JsTag,
-    JsPanel,
-    JsButton,
-    ElementAttribute
-};
-export type { JsElementCollection, JsButtonCollection, JsElementType };
+export * from './barrel.js';
