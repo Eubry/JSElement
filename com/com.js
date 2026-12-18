@@ -6,7 +6,7 @@
  *@example is.Number(12); //It returns True
  * is.Number("Hello") //It returns False
 */
-const Is = class is{
+class is{
 	constructor(){}
 	
 	/**
@@ -38,10 +38,10 @@ const Is = class is{
 	/** Checks if the given object is a CSS style rule @param {unknown} object @returns {object is CSSStyleRule} */static CSSStyleRule(object){return this.a("CSSStyleRule",object);}
 	/** Checks if the given object is a CSS property rule. @param {unknown} object @returns {object is CSSPropertyRule} */static CssPropertyRule(object){return this.a("CSSPropertyRule",object);}
 	/** Checks if the given object is a CSS style declaration. @param {unknown} object @returns {object is CSSStyleDeclaration} */static CSSStyleDeclaration(object){return this.a("CSSStyleDeclaration",object);}
-};
+}
 
 /** Global utility object class.*/
-const com = class Com{
+class Com{
 	constructor(){}
 }
 
@@ -62,4 +62,8 @@ const rgba=(r,g,b,a=1)=>"rgba("+r+","+g+","+b+","+a+")";
  * @returns {string} The CSS RGB color string.
  */
 const rgb=(r,g,b)=>"rgb("+r+","+g+","+b+")";
-export { Is, com, rgba, rgb };
+window.rgba = rgba;
+window.rgb = rgb;
+window.is = /** @type {typeof window.is} */ (/** @type {unknown} */ (is));
+window.Com = /** @type {typeof window.Com} */ (/** @type {unknown} */ (Com));
+export { is, Com, rgba, rgb };

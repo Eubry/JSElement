@@ -3,7 +3,7 @@
  * @module main
  * Utility module for handling DOM elements, attributes, and type checking.
  */
-import { Is, com, rgba, rgb } from './com/com.js';
+import './com/com.js';
 import { JsTag, JsPanel, JsButton } from './element/element_type.js';
 import ContainerManager from './container/container_mgr.js';
 import StyleManager from './style/style_mgr.js';
@@ -12,11 +12,6 @@ import { ElementAttribute } from './creator/creator_mgr.js';
  * @import { DataElement, DataEvent } from './container/container_mgr.js';
  */
 //----------------------------------------------------------------------------------------------------------------------
-window.rgba = rgba;
-window.rgb = rgb;
-window.is = /** @type {typeof window.is} */ (/** @type {unknown} */ (Is));
-window.Com = /** @type {typeof window.Com} */ (/** @type {unknown} */ (com));
-
 /** Storage element management class. */
 Com.Container = ContainerManager;
 /** Main style manager object. */
