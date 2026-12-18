@@ -113,10 +113,12 @@ declare global {
 
     interface IsGlobal {}
     var is: typeof import('./com.js').Is & IsGlobal;
-    class Com {}
+    // class is extends IsProvider {}
+    class Com extends ComProvider {}
 
     interface Window {
         /** Global type-checking utility. */
+        // is: typeof is;
         is: typeof import('./com.js').Is & IsGlobal;
         /** Global JSElement composition API. */
         Com: typeof Com;
