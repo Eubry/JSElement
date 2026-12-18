@@ -324,6 +324,4 @@ class StyleManager{
 		}
     }
 }
-/** The main style object for the application.*/
-Com.Style= new StyleManager();
 export default StyleManager;

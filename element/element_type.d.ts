@@ -41,33 +41,5 @@ declare class JsButton extends JsBase {
 	/** Casts a JsElementType to a JsButton instance.*/
 	static cast(value: JsElementType): JsButton;
 }
-declare class JsElement {
-	/** Element of type JsTag - General representation of a tag element in the DOM */
-	JsTag: typeof JsTag;
-	/** Element of type JsPanel - General representation of a panel element in the DOM */
-	JsPanel: typeof JsPanel;
-	/** Element of type JsButton - General representation of a button element in the DOM */
-	JsButton: typeof JsButton;
-}
-declare global {
-	namespace is {
-		function JsTag(object: unknown): object is JsTag;
-		function JsButton(object: unknown): object is JsButton;
-		function JsPanel(object: unknown): object is JsPanel;
-	}
-	/** Global utility object instance `Com`. */
-	namespace Com {
-        const body: JsTag;
-		const Element: JsElement;
-		/** Type definitions */
-		namespace type {
-			export type { 
-				JsElementCollection, JsButtonCollection, JsElementType,
-				JsTag, JsPanel, JsButton
-			};
-		}
-    }
-}
-
 export type { JsElementCollection, JsButtonCollection, JsElementType };
 export { JsTag, JsPanel, JsButton };

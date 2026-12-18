@@ -1,4 +1,3 @@
-import '../com/com.js'
 /** 
  * @import { JsBase } from '../element/element.js';
  * @import { JsElementType, JsElementCollection, JsButtonCollection } from '../element/element_type.js';

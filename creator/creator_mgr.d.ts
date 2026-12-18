@@ -44,12 +44,6 @@ declare class ElementManager {
     static setAttr(jsObject: JsElementType | null, attr: ElementAttributeInput | ElementAttribute, adjustProperty?: Record<string, number> | null): void;
 }
 
-declare global {
-    namespace is {
-        function ElementAttribute(object: unknown): object is ElementAttribute;
-    }
-}
-
 export type {
     JsElementData,
     RawJsElementCollection,

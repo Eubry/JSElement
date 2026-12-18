@@ -105,31 +105,4 @@ class JsTag extends JsContainer{
 		return /** @type {JsTag} */(value);
 	}
 }
-/** Provides access to the different JsElement types (JsButton, JsPanel, JsTag). */
-class JsElement{
-	/** Element of type JsTag - General representation of a tag element in the DOM */
-	JsTag = JsTag;
-	/** Element of type JsPanel - General representation of a panel element in the DOM */
-	JsPanel = JsPanel;
-	/** Element of type JsButton - General representation of a button element in the DOM */
-	JsButton = JsButton;
-}
-/** Checks if the given object is a JsTag element @param {unknown} object @returns {object is JsTag} */
-is.JsTag=object=>is.a("JsTag",object);
-/** Checks if the given object is a JsButton element @param {unknown} object @returns {object is JsButton} */
-is.JsButton=object=>is.a("JsButton",object);
-/** Checks if the given object is a JsPanel element @param {unknown} object @returns {object is JsPanel} */
-is.JsPanel=object=>is.a("JsPanel",object);
-/**
- * The main body element of the application.
- * @example
- * body.add({container:{id:'container', type:'div', attr:{className:'m_container'}}});
- * const wstd = (body.c?.container)??null;
- */
-Com.body=new JsTag(document.body);
-/**
- * Custom JS DOM elements.
- * @type {JsElement}
- */
-Com.Element=new JsElement();
 export { JsButton, JsPanel, JsTag };

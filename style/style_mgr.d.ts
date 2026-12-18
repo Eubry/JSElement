@@ -62,10 +62,4 @@ declare global {
     type PropertyDictionary = Record<PropertyName, PropertyData>;
 }
 
-declare global {
-	namespace Com {
-		const Style: StyleManager;
-	}
-}
-
 export default StyleManager;

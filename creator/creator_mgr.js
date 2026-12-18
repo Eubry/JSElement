@@ -276,7 +276,5 @@ class ElementManager{
 	}
 }
 
-/** Checks if the given object is an ElementAttribute @param {unknown} object @returns {object is ElementAttribute} */
-is.ElementAttribute=object=>is.a("ElementAttribute",object);
 export { ElementAttribute };
 export default ElementManager;

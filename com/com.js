@@ -62,11 +62,4 @@ const rgba=(r,g,b,a=1)=>"rgba("+r+","+g+","+b+","+a+")";
  * @returns {string} The CSS RGB color string.
  */
 const rgb=(r,g,b)=>"rgb("+r+","+g+","+b+")";
-window.rgba=rgba;
-window.rgb=rgb;
-// Origin modules augment this object after the core class is installed.
-window.is = /** @type {typeof window.is} */ (/** @type {unknown} */ (Is));
-/** Global utility object instance.
- * @type {typeof window.Com}
-*/
-window.Com = /** @type {typeof window.Com} */ (/** @type {unknown} */ (com));
+export { Is, com, rgba, rgb };
