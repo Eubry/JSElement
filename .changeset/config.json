@@ -3,12 +3,7 @@
   "baseBranch": "main",
   "access": "public",
   "format": "auto",
-  "changelog": [
-    "@changesets/changelog-github",
-    {
-      "repo": "Eubry/JSElement"
-    }
-  ],
+  "changelog": "@changesets/cli/changelog",
   "commit": false,
   "ignore": [],
   "fixed": [],

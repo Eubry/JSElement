@@ -1,6 +1,6 @@
 {
   "name": "@eubry/jselement",
-  "version": "1.0.0-beta.0",
+  "version": "1.0.0-beta.1",
   "description": "Browser and Electron-renderer library for declarative DOM element, event, and style management.",
   "author": "Eubry Gomez",
   "license": "MIT",
@@ -75,7 +75,6 @@
     "prepublishOnly": "npm run check"
   },
   "devDependencies": {
-    "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
     "happy-dom": "^21.0.4",
     "typescript": "^5.9.3",

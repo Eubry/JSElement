@@ -5,10 +5,9 @@ const packageJson = JSON.parse(readFileSync("package.json", "utf8"));
 const changesetConfig = JSON.parse(
 	readFileSync(".changeset/config.json", "utf8"),
 );
-const formatter = changesetConfig.changelog?.[0];
-
-if (!formatter) {
-	throw new Error("Changesets changelog formatter is not configured.");
+const formatter = changesetConfig.changelog;
+if (typeof formatter !== "string") {
+	throw new Error("Changesets must use a resolvable local changelog formatter.");
 }
 await import(formatter);
 
@@ -19,7 +18,7 @@ if (changesetConfig.access !== packageJson.publishConfig?.access) {
 }
 if (
 	changesetConfig.baseBranch !== "main" ||
-	changesetConfig.changelog?.[1]?.repo !== "Eubry/JSElement"
+	formatter !== "@changesets/cli/changelog"
 ) {
 	throw new Error("Changesets repository configuration does not match main.");
 }

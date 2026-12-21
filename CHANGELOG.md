@@ -11,6 +11,12 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - Standalone package validation, consumer tests, and automated packaging checks.
 
+## 1.0.0-beta.1
+
+### Patch Changes
+
+- afdafe1: Prepare the first public prerelease with the standalone package, validated TypeScript declarations, browser tests, and automated release workflow.
+
 ## 1.0.0 - 2026-12-21
 
 ### Added

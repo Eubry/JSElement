@@ -20,7 +20,14 @@ const packageFile = JSON.parse(
 try {
 	const packageResult = run(
 		"npm",
-		["pack", "--json", "--ignore-scripts", "--pack-destination", temporaryRoot],
+		[
+			"pack",
+			"--json",
+			"--ignore-scripts",
+			"--dry-run=false",
+			"--pack-destination",
+			temporaryRoot,
+		],
 		root,
 	);
 	const packageData = JSON.parse(packageResult);
@@ -98,6 +105,7 @@ try {
 		"npm",
 		[
 			"install",
+			"--dry-run=false",
 			"--ignore-scripts",
 			"--no-audit",
 			"--no-fund",
