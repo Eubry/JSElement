@@ -69,9 +69,13 @@
     "test:types": "tsc --noEmit -p tsconfig.consumer.json",
     "test:package": "node scripts/test-package.mjs",
     "pack:check": "npm pack --dry-run --json --ignore-scripts",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset publish",
     "prepublishOnly": "npm run check"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
     "happy-dom": "^21.0.4",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
