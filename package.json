@@ -1,15 +1,36 @@
 {
-  "name": "jselement",
+  "name": "@eubry/jselement",
   "version": "1.0.0",
   "description": "Browser and Electron-renderer library for declarative DOM element, event, and style management.",
   "author": "Eubry Gomez",
+  "license": "MIT",
   "private": true,
   "type": "module",
+  "keywords": [
+    "browser",
+    "dom",
+    "electron",
+    "elements",
+    "javascript",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eubry/JSElement.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Eubry/JSElement/issues"
+  },
+  "homepage": "https://github.com/Eubry/JSElement#readme",
   "main": "./main.js",
+  "module": "./main.js",
   "types": "./main.d.ts",
   "sideEffects": [
-    "./com/com.js",
-    "./main.js"
+    "./main.js",
+    "./com/com.js"
   ],
   "exports": {
     ".": {
@@ -17,5 +38,42 @@
       "import": "./main.js",
       "default": "./main.js"
     }
+  },
+  "files": [
+    "main.js",
+    "main.d.ts",
+    "api/",
+    "com/",
+    "container/",
+    "creator/",
+    "docs/",
+    "element/",
+    "event/",
+    "style/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "check": "npm run check:types && npm test && npm run test:types && npm run test:package && npm run pack:check",
+    "check:types": "tsc --noEmit -p tsconfig.json && node scripts/check-types.mjs --scope=. && node scripts/check-declarations.mjs --scope=.",
+    "check:declarations": "node scripts/check-declarations.mjs --scope=.",
+    "types:emit": "node scripts/emit-declarations.mjs && npm run check:types",
+    "watch": "node scripts/watch-library.mjs --scope=.",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:types": "tsc --noEmit -p tsconfig.consumer.json",
+    "test:package": "node scripts/test-package.mjs",
+    "pack:check": "npm pack --dry-run --json --ignore-scripts",
+    "prepublishOnly": "npm run check"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }

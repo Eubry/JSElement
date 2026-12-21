@@ -3,7 +3,7 @@
 ## Supported entry point
 
 ```js
-import "../lib/JSElement/main.js";
+import "@eubry/jselement";
 ```
 
 `main.js` is the supported consumer entry. It installs the global API and
@@ -362,19 +362,19 @@ element.set.event = "";
 TypeScript:
 
 ```ts
-import "../lib/JSElement/main.js";
+import "@eubry/jselement";
 import type {
 	JsElementAttribute,
 	JsTag,
 	JsButton
-} from "../lib/JSElement/main.js";
+} from "@eubry/jselement";
 ```
 
 Checked JavaScript:
 
 ```js
-import "../lib/JSElement/main.js";
-/** @import { JsElementAttribute, JsTag, JsButton } from "../lib/JSElement/main.js" */
+import "@eubry/jselement";
+/** @import { JsElementAttribute, JsTag, JsButton } from "@eubry/jselement" */
 ```
 
 Keep runtime values and type-only imports separate. `JsTag`, `JsPanel`, and

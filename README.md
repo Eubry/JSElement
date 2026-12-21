@@ -21,12 +21,12 @@ DOM elements through a typed global API. It provides:
 Consumers should import only the library entry point:
 
 ```js
-import "../lib/JSElement/main.js";
+import "@eubry/jselement";
 ```
 
-Adjust the relative path to match the consumer project. The `main.js` module
-must be loaded in a browser context because importing it initializes global
-state from `window` and `document`.
+The package root is the only supported entry. It must be loaded in a browser
+context because importing it initializes global state from `window` and
+`document`.
 
 Importing the entry point:
 
@@ -52,23 +52,27 @@ dynamically, wait until `document.body` exists.
 
 ## Reuse in another project
 
-The current repository distributes JSElement as the complete
-`lib/JSElement/` source directory. When copying, vendoring, or packaging it:
+After publication, install the package from npm:
 
-1. Keep the directory and its internal folder structure together.
-2. Keep `main.js` and `main.d.ts` as sibling files.
-3. Expose `main.js` as the runtime entry and `main.d.ts` as its declaration
-   entry.
-4. Do not copy `main.js` alone or expose internal folders as public package
-   subpaths.
+```powershell
+npm install @eubry/jselement
+```
 
-Importing `main.js` and receiving its sibling declarations preserves the same
-runtime and type contract when the library is moved between projects.
+The package is currently marked private while release automation and package
+publication are prepared. For local development, install the adjacent
+repository by path:
+
+```powershell
+npm install ../JSElement
+```
+
+Do not import package internals or copy individual source files. The package
+exports only its root entry and keeps `main.js` paired with `main.d.ts`.
 
 ## Quick start
 
 ```js
-import "../lib/JSElement/main.js";
+import "@eubry/jselement";
 
 Com.Style.class = {
 	"app-shell": {
@@ -137,8 +141,8 @@ Types are available from the same public entry without creating runtime
 exports for the element classes:
 
 ```js
-import "../lib/JSElement/main.js";
-/** @import { JsPanel, JsButton, JsElementAttribute } from "../lib/JSElement/main.js" */
+import "@eubry/jselement";
+/** @import { JsPanel, JsButton, JsElementAttribute } from "@eubry/jselement" */
 
 const candidate = Com.Body.c?.app;
 /** @type {JsPanel | undefined} */
@@ -157,12 +161,12 @@ const definition = {
 ## TypeScript typing
 
 ```ts
-import "../lib/JSElement/main.js";
+import "@eubry/jselement";
 import type {
 	JsPanel,
 	JsButton,
 	JsElementAttribute
-} from "../lib/JSElement/main.js";
+} from "@eubry/jselement";
 
 const candidate = Com.Body.c?.app;
 const root: JsPanel | undefined = is.JsPanel(candidate)
@@ -244,17 +248,16 @@ const transparent = window.rgba(30, 40, 50, 0.5);
 From the repository root:
 
 ```powershell
-npm run check:lib
-npm run watch:lib
+npm ci
+npm run check
+npm run watch
 ```
 
-Declaration generation and the full project validation are available through:
+Declaration generation remains available through:
 
 ```powershell
 npm run types:emit
-npm run check:types
 ```
 
-The library is intentionally separated from the Electron application: reusable
-changes belong in `lib/JSElement`, while application renderer code belongs in
-`main/src/` or `main/data/`.
+The complete package validation runs type and declaration checks, DOM tests,
+an external package consumer test, and `npm pack --dry-run`.

@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to JSElement are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## Unreleased
+
+### Added
+
+- Standalone package validation, consumer tests, and automated packaging checks.
+
+## 1.0.0 - 2026-12-21
+
+### Added
+
+- Public `@eubry/jselement` package entry point.
+- Global `Com`, `is`, `rgb`, and `rgba` APIs.
+- Declarative element, event, button-state, and style management.
+- TypeScript and JavaScript/JSDoc declarations.
+- Package usage and API documentation.

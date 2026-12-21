@@ -11,7 +11,7 @@ JSElement must be loaded from a browser module:
 In `app.js`:
 
 ```js
-import "../lib/JSElement/main.js";
+import "@eubry/jselement";
 ```
 
 The relative path depends on the location of the consumer file. The module
@@ -153,7 +153,7 @@ A truthy `innerHTML` value is discarded by `ElementAttribute`. Prefer
 `ElementAttribute` is the only runtime module export:
 
 ```js
-import { ElementAttribute } from "../lib/JSElement/main.js";
+import { ElementAttribute } from "@eubry/jselement";
 
 const attributes = new ElementAttribute({
 	className: "card",
@@ -328,7 +328,7 @@ Confirm that `main.js` finished loading before application code runs. In a norma
 module graph, import it before modules that use the globals:
 
 ```js
-import "../lib/JSElement/main.js";
+import "@eubry/jselement";
 import "./app.js";
 ```
 

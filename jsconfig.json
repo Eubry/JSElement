@@ -1,0 +1,45 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2024",
+    "lib": [
+      "ES2024",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": false
+  },
+  "include": [
+    "main.js",
+    "main.d.ts",
+    "api/**/*.js",
+    "api/**/*.d.ts",
+    "com/**/*.js",
+    "com/**/*.d.ts",
+    "container/**/*.js",
+    "container/**/*.d.ts",
+    "creator/**/*.js",
+    "creator/**/*.d.ts",
+    "element/**/*.js",
+    "element/**/*.d.ts",
+    "event/**/*.js",
+    "event/**/*.d.ts",
+    "style/**/*.js",
+    "style/**/*.d.ts"
+  ],
+  "exclude": [
+    ".git",
+    "coverage",
+    "docs",
+    "node_modules",
+    "scripts",
+    "tests"
+  ]
+}

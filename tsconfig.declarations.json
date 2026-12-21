@@ -1,0 +1,22 @@
+{
+  "extends": "./jsconfig.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "noEmit": false,
+    "noEmitOnError": true,
+    "skipLibCheck": false
+  },
+  "include": [
+    "main.js",
+    "api/**/*.js",
+    "com/**/*.js",
+    "container/**/*.js",
+    "creator/**/*.js",
+    "element/**/*.js",
+    "event/**/*.js",
+    "style/**/*.js"
+  ]
+}

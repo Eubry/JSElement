@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+.vitest/
+.cache/
+*.tgz
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
