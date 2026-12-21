@@ -1,11 +1,19 @@
 /**
- *@author Eubry Gomez
- *@version 1.0.0
- *@class is
- *@description Class to check if an object is of a specific type.
- *@example is.Number(12); //It returns True
- * is.Number("Hello") //It returns False
-*/
+ * @file Global utility providers and color helpers.
+ * @module JSElement/com
+ * @description Defines the base `is`, `Com`, `rgb`, and `rgba` globals.
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
+/**
+ * Provides the runtime type guards exposed through the global `is` object.
+ *
+ * @author Eubry Gomez
+ * @version 1.0.0
+ * @example
+ * is.Number(12);
+ * is.Number("Hello");
+ */
 declare class IsProvider {
     /**
      * Checks whether a value is of the specified type.
@@ -29,7 +37,12 @@ declare class IsProvider {
     /** Checks whether a value is a CSS property rule. @param {unknown} object @returns {object is CSSPropertyRule} */ static CssPropertyRule(object: unknown): object is CSSPropertyRule;
     /** Checks whether a value is a CSS style declaration. @param {unknown} object @returns {object is CSSStyleDeclaration} */ static CSSStyleDeclaration(object: unknown): object is CSSStyleDeclaration;
 }
-/** Global utility object class.*/
+/**
+ * Provides the base object extended with JSElement global members.
+ *
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 declare class ComProvider {
 }
 /**

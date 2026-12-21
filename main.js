@@ -1,3 +1,10 @@
+/**
+ * @file Public JSElement entry point.
+ * @module JSElement/main
+ * @description Installs the global API and re-exports the supported module API.
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 // @ts-check
 import './com/com.js';
 import ContainerManager from './container/container_mgr.js';

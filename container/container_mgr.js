@@ -1,4 +1,12 @@
-/** 
+/**
+ * @file JSElement storage and event container management.
+ * @module JSElement/container
+ * @description Coordinates wrapped elements, event controllers, and shared data.
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
+
+/**
  * @import { JsBase } from '../element/element.js';
  * @import { JsElementType, JsElementCollection, JsButtonCollection } from '../element/element_type.js';
  * @import EventElement from '../event/event.js';
@@ -10,6 +18,13 @@
 /** @typedef {Map<string, Partial<EventCollection>> | null} EventFunctionMap */
 
 // css={data: new Map(), style: new Map()};
+/**
+ * Defines the internal maps used by the shared JSElement storage.
+ *
+ * @internal
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 class JsItemMapProperty{
     /** @type {{style:Map<StyleManager, CSSStyleParameters>}} */
 	css={style: new Map()};
@@ -17,12 +32,23 @@ class JsItemMapProperty{
     /** @type {Map<EventElement | EventAction, JsElementType>} */event=new Map();
 }
 /**
- * @class JsItemMap
+ * Aggregates the internal JSElement storage maps.
+ *
+ * @internal
+ * @author Eubry Gomez
+ * @version 1.0.0
  * @extends {JsItemMapProperty}
 */
 class JsItemMap extends JsItemMapProperty{}
 const gbdta= new JsItemMap();
 
+/**
+ * Stores the mutable state of a named event collection.
+ *
+ * @internal
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 class DataEventAttribute{
     /** @type {string | null} */current=null;
 	/** @type {string | null} */previous=null;
@@ -36,10 +62,11 @@ class DataEventAttribute{
     data=null;
 }
 /**
- * Data event storage
-*
-* @class DataEvent
-* @extends {DataEventAttribute}
+ * Stores named event handlers and the currently active event set.
+ *
+ * @author Eubry Gomez
+ * @version 1.0.0
+ * @extends {DataEventAttribute}
 */
 class DataEvent extends DataEventAttribute{
     /**
@@ -55,6 +82,13 @@ class DataEvent extends DataEventAttribute{
 	}
 }
 
+/**
+ * Stores the mutable metadata associated with a wrapped element.
+ *
+ * @internal
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 class DataElementAttribute{
     /** The event controller associated with this element.
      * @type {EventElement | EventAction | null}*/object=null;
@@ -70,8 +104,10 @@ class DataElementAttribute{
 }
 
 /**
- * Represents a data element with properties and methods for managing its data and events.
- * @class DataElement
+ * Manages element metadata, nested data, and named events.
+ *
+ * @author Eubry Gomez
+ * @version 1.0.0
  * @extends {DataElementAttribute}
 */
 class DataElement extends DataElementAttribute{
@@ -83,7 +119,13 @@ class DataElement extends DataElementAttribute{
 	}
 }
 
-/** Storage tool for managing elements and their associated data.*/
+/**
+ * Provides shared storage operations for wrapped elements and controllers.
+ *
+ * @internal
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 class StrgTool{
 	constructor(){};
 	/**
@@ -151,7 +193,12 @@ class StrgTool{
 		return res;
 	}
 }
-/** Storage element management class.*/
+/**
+ * Exposes the shared JSElement storage API through `Com.Container`.
+ *
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 class ContainerManager extends StrgTool{constructor(){super();}}
 const strgElem = new ContainerManager();
 

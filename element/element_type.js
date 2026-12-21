@@ -1,3 +1,10 @@
+/**
+ * @file Concrete JSElement wrapper types.
+ * @module JSElement/element-type
+ * @description Defines button, panel, and generic tag wrappers.
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 import { strgElem } from '../container/container_mgr.js';
 import { JsBase, JsContainer } from './element.js';
 import EventAction from '../event/eventaction.js';
@@ -8,7 +15,12 @@ import EventAction from '../event/eventaction.js';
  * @typedef {Record<string, JsButton>} JsButtonCollection
  * @typedef {JsTag | JsPanel | JsButton} JsElementType
  */
-/** Element of type JsButton - General representation of a button element in the DOM */
+/**
+ * Represents a managed button wrapper with value and state actions.
+ *
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 class JsButton extends JsBase{
 	constructor(){super();}
 	/**
@@ -59,7 +71,12 @@ class JsButton extends JsBase{
 		return /** @type {JsButton} */(value);
 	}
 }
-/** Element of type JsPanel - General representation of a panel element in the DOM */
+/**
+ * Represents a container panel in the JSElement tree.
+ *
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 class JsPanel extends JsContainer{
 	constructor(){super();}
 	/**
@@ -73,9 +90,10 @@ class JsPanel extends JsContainer{
 	}
 }
 /**
- * Element of type JsTag - General representation of a tag element in the DOM.
- * @param {JsElementType} value
- * @returns {value is JsTag}
+ * Represents a generic DOM tag in the JSElement tree.
+ *
+ * @author Eubry Gomez
+ * @version 1.0.0
  */
 class JsTag extends JsContainer{
 	

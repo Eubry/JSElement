@@ -1,3 +1,10 @@
+/**
+ * @file Declarative element creation and attribute management.
+ * @module JSElement/creator
+ * @description Builds wrapped elements and applies their DOM attributes and styles.
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 import { strgElem } from '../container/container_mgr.js';
 import { JsPanel, JsTag, JsButton } from '../element/element_type.js';
 import StyleManager from '../style/style_mgr.js';
@@ -26,9 +33,11 @@ import StyleManager from '../style/style_mgr.js';
  * @property {Record<string, EventListener>} [addEventListener]
  */
 /** @typedef {Record<string, JsElementAttribute> | JsElementAttribute[]} JsElementAttributeCollection */
-/** 
+/**
  * @class ElementAttribute
- * @classdesc Represents the attributes of an HTML element.
+ * @description Normalizes attributes, DOM properties, and styles for an element.
+ * @author Eubry Gomez
+ * @version 1.0.0
 */
 class ElementAttribute extends Object{
 	/** @param {AttributeCollection | null | undefined} dta */
@@ -65,13 +74,12 @@ class ElementAttribute extends Object{
 }
 
 /**
- * Provides methods to create new HTML elements and set their properties for handling the HTML object.
- *@author Eubry Gomez
- *@version 1.0.0
- *@class ElementManager
- *@classdesc Auxiliar class to create new HTML elements and sets properties to handle the HTML Object.
+ * Creates wrapped HTML elements and applies declarative element properties.
  *
-*/
+ * @class
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 class ElementManager{
 
 	/**

@@ -1,5 +1,11 @@
 # JSElement
 
+| Metadata | Value |
+| --- | --- |
+| Author | Eubry Gomez |
+| Version | 1.0.0 |
+| Description | Browser and Electron-renderer library for declarative DOM element, event, and style management. |
+
 JSElement is a browser and Electron-renderer library for building and managing
 DOM elements through a typed global API. It provides:
 

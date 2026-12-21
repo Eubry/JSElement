@@ -1,4 +1,11 @@
 /**
+ * @file Named event registration and dispatch.
+ * @module JSElement/add-event
+ * @description Registers, switches, removes, and dispatches managed event sets.
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
+/**
  * @import { JsElementType } from '../element/element_type.js'
  * @import { EventCollection, DataEvent, DataElement } from '../container/container_mgr.js';
  * @import { EventData, JsEvents } from './event.js'
@@ -6,6 +13,13 @@
 
 import { strgElem } from '../container/container_mgr.js'
 
+/**
+ * Registers or activates named event collections for a wrapped element.
+ *
+ * @internal
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 class addEvent{
 	
 	/**

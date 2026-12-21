@@ -1,9 +1,10 @@
 /**
  * @file style_mgr.js
  * @description Provides classes and methods to manage virtual CSS styles and their mappings.
- * @module style_mgr
- * 
-*/
+ * @module JSElement/style
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 import { strgElem } from '../container/container_mgr.js';
 
 const gblCss= strgElem.CSSStyle;
@@ -50,13 +51,15 @@ const dictProperty={
 };
 
 /**
- *@author Eubry Gomez
- *@version 1.0.0
- *@class CSSStyle
- *@description Class to set properties virtual in a virtual style document. Provides methods to manage and manipulate CSS rules programmatically.
- *@example let cStyle=new CSSStyle();
- * cStyle.class({customClass:{backgroundColor:"rgba(255,255,255,0.5)"}})
-*/
+ * Manages class, ID, tag, custom-property, and inline CSS style data.
+ *
+ * @author Eubry Gomez
+ * @version 1.0.0
+ * @example
+ * Com.Style.class({
+ *     card: { backgroundColor: "rgba(255,255,255,0.5)" }
+ * });
+ */
 class StyleManager{
     constructor(){
         /** @type {{sheet: CSSStyleSheet | null}| HTMLStyleElement} */

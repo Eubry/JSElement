@@ -1,0 +1,21 @@
+{
+  "name": "jselement",
+  "version": "1.0.0",
+  "description": "Browser and Electron-renderer library for declarative DOM element, event, and style management.",
+  "author": "Eubry Gomez",
+  "private": true,
+  "type": "module",
+  "main": "./main.js",
+  "types": "./main.d.ts",
+  "sideEffects": [
+    "./com/com.js",
+    "./main.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./main.d.ts",
+      "import": "./main.js",
+      "default": "./main.js"
+    }
+  }
+}

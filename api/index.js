@@ -1,4 +1,11 @@
 /**
+ * @file Side-effect-free public API barrel.
+ * @module JSElement/api
+ * @description Re-exports the runtime and type-only API intended for consumers.
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
+/**
  * @typedef {import('../element/element_type.js').JsTag} JsTag
  * @typedef {import('../element/element_type.js').JsPanel} JsPanel
  * @typedef {import('../element/element_type.js').JsButton} JsButton

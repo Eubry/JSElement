@@ -1,3 +1,10 @@
+/**
+ * @file Base JSElement wrappers.
+ * @module JSElement/element
+ * @description Defines shared element metadata, container, and lifecycle behavior.
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 import { strgElem } from '../container/container_mgr.js'
 import ElementManager from '../creator/creator_mgr.js'
 import EventElement from '../event/event.js'
@@ -6,6 +13,12 @@ import EventElement from '../event/event.js'
  * @import { JsElementAttributeCollection } from '../creator/creator_mgr.js'
  */
 
+/**
+ * Provides the shared metadata and lifecycle API for wrapped elements.
+ *
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 class JsBase{
 	constructor(){}
 	
@@ -52,6 +65,12 @@ class JsBase{
 		return true;
 	}
 }
+/**
+ * Extends a wrapped element with child, button, DOM, and controller access.
+ *
+ * @author Eubry Gomez
+ * @version 1.0.0
+ */
 class JsContainer extends JsBase{
 	constructor(){super();}
 	/**
