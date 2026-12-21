@@ -11,7 +11,7 @@ export * from './api/index.js';
 
 Com.Container = ContainerManager;
 Com.Style = new StyleManager();
-Com.body = new JsTag(document.body);
+Com.Body = new JsTag(document.body);
 Com.Element = { JsTag, JsPanel, JsButton };
 
 /** Checks if the given object is a JsTag. @param {unknown} object @returns {object is JsTag} */

@@ -60,7 +60,7 @@ Use `Com.Element` for their runtime constructors.
 
 ### `Com`
 
-#### `Com.body`
+#### `Com.Body`
 
 The `JsTag` connected to `document.body`.
 
@@ -111,7 +111,7 @@ library-wide element and event maps:
 - `event(element)`
 - `del(element)`
 
-This is lower-level than the normal `Com.body.add(...)` workflow.
+This is lower-level than the normal `Com.Body.add(...)` workflow.
 
 #### `Com.Element`
 
@@ -121,7 +121,7 @@ Runtime constructors for:
 - `JsPanel`
 - `JsButton`
 
-Normal consumer element creation should use `Com.body.add(...)`. The constructors
+Normal consumer element creation should use `Com.Body.add(...)`. The constructors
 are useful for identity, casting, and advanced integrations.
 
 #### `Com.type`

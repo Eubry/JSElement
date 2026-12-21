@@ -27,7 +27,7 @@ Importing the entry point:
 1. Installs the `is`, `Com`, `rgb`, and `rgba` browser globals.
 2. Adds library-specific type guards to `is`.
 3. Creates the shared `Com.Style` manager.
-4. Creates `Com.body` as the JSElement wrapper for `document.body`.
+4. Creates `Com.Body` as the JSElement wrapper for `document.body`.
 5. Publishes the supported module exports from the library barrel.
 
 Do not import files from `api/`, `com/`, `container/`, `creator/`, `element/`,
@@ -71,7 +71,7 @@ Com.Style.class = {
 	}
 };
 
-Com.body.add({
+Com.Body.add({
 	app: {
 		type: "jspanel",
 		attr: {
@@ -96,7 +96,7 @@ Com.body.add({
 	}
 });
 
-const app = Com.body.c?.app;
+const app = Com.Body.c?.app;
 const save = app?.btn?.save;
 
 if (is.JsButton(save)) {
@@ -119,8 +119,8 @@ if (is.JsButton(save)) {
 
 In this example:
 
-- `Com.body.add(...)` creates the declared DOM structure.
-- `Com.body.c` contains regular child elements, including panels.
+- `Com.Body.add(...)` creates the declared DOM structure.
+- `Com.Body.c` contains regular child elements, including panels.
 - `.btn` contains `jsbutton` children.
 - A named event set is registered and then activated.
 - `.set.Loading()` and `.set.Enabled()` update button state.
@@ -134,7 +134,7 @@ exports for the element classes:
 import "../lib/JSElement/main.js";
 /** @import { JsPanel, JsButton, JsElementAttribute } from "../lib/JSElement/main.js" */
 
-const candidate = Com.body.c?.app;
+const candidate = Com.Body.c?.app;
 /** @type {JsPanel | undefined} */
 const root = is.JsPanel(candidate) ? candidate : undefined;
 
@@ -158,7 +158,7 @@ import type {
 	JsElementAttribute
 } from "../lib/JSElement/main.js";
 
-const candidate = Com.body.c?.app;
+const candidate = Com.Body.c?.app;
 const root: JsPanel | undefined = is.JsPanel(candidate)
 	? candidate
 	: undefined;
@@ -200,7 +200,7 @@ constructors are available through `Com.Element`.
 
 | Member | Purpose |
 | --- | --- |
-| `Com.body` | Root `JsTag` connected to `document.body`. |
+| `Com.Body` | Root `JsTag` connected to `document.body`. |
 | `Com.Container` | Container manager constructor used by the library storage layer. |
 | `Com.Style` | Shared style manager instance. |
 | `Com.Element.JsTag` | Runtime `JsTag` constructor. |

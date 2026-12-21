@@ -23,7 +23,7 @@ subsequent imports do not rerun initialization.
 
 ## Create elements
 
-`Com.body.add(...)` accepts either:
+`Com.Body.add(...)` accepts either:
 
 - An object keyed by child ID.
 - An array of element definitions.
@@ -55,7 +55,7 @@ Object-key definitions are assigned the key as their ID. Array definitions use
 their `id` or receive a generated numeric ID.
 
 ```js
-Com.body.add({
+Com.Body.add({
 	shell: {
 		type: "jspanel",
 		attr: {
@@ -85,7 +85,7 @@ Regular and panel children are available through `.c`. Buttons are available
 through `.btn`.
 
 ```js
-const shell = Com.body.c?.shell;
+const shell = Com.Body.c?.shell;
 const heading = shell?.c?.heading;
 const submit = shell?.btn?.submit;
 ```
@@ -226,7 +226,7 @@ button.set.removeEventListener("click", listener);
 `addEventListener` can also be included in an element definition:
 
 ```js
-Com.body.add({
+Com.Body.add({
 	output: {
 		type: "div",
 		addEventListener: {

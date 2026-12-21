@@ -22,7 +22,7 @@ declare global {
     namespace Com {
         const Container: typeof ContainerManager;
         const Style: StyleManager;
-        const body: JsTag;
+        const Body: JsTag;
         const Element: {
             JsTag: typeof JsTag;
             JsPanel: typeof JsPanel;
