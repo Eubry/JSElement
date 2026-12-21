@@ -43,7 +43,7 @@ discarded.
 | --- | --- |
 | `AttributeCollection` | `Record<string, unknown>` |
 | `ElementAttributeInput` | `Partial<ElementAttribute>` plus additional attributes |
-| `JsElementData` | Declarative element definition |
+| `JsElementAttribute` | Declarative element definition |
 | `JsElementCollection` | Named `JsTag`/`JsPanel` collection |
 | `JsButtonCollection` | Named `JsButton` collection |
 | `JsElementType` | `JsTag \| JsPanel \| JsButton` |
@@ -197,12 +197,12 @@ Returns `rgba(red,green,blue,alpha)`. `alpha` defaults to `1`.
 ## Element definition
 
 ```ts
-type JsElementData = {
+type JsElementAttribute = {
 	id?: string;
 	type: string;
 	tag?: string | null;
 	attr?: ElementAttributeInput | ElementAttribute;
-	add?: Record<string, JsElementData> | JsElementData[] | null;
+	add?: Record<string, JsElementAttribute> | JsElementAttribute[] | null;
 	event?: JsEvents | null;
 	addEventListener?: Record<string, EventListener>;
 };
@@ -358,7 +358,7 @@ TypeScript:
 ```ts
 import "../lib/JSElement/main.js";
 import type {
-	JsElementData,
+	JsElementAttribute,
 	JsTag,
 	JsButton
 } from "../lib/JSElement/main.js";
@@ -368,7 +368,7 @@ Checked JavaScript:
 
 ```js
 import "../lib/JSElement/main.js";
-/** @import { JsElementData, JsTag, JsButton } from "../lib/JSElement/main.js" */
+/** @import { JsElementAttribute, JsTag, JsButton } from "../lib/JSElement/main.js" */
 ```
 
 Keep runtime values and type-only imports separate. `JsTag`, `JsPanel`, and

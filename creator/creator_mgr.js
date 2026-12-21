@@ -16,16 +16,16 @@ import StyleManager from '../style/style_mgr.js';
 /** @typedef {Record<string, unknown>} AttributeCollection */
 /** @typedef {Partial<ElementAttribute> & AttributeCollection} ElementAttributeInput */
 /**
- * @typedef {object} JsElementData
+ * @typedef {object} JsElementAttribute
  * @property {string} [id]
  * @property {string} type
  * @property {string | null} [tag]
  * @property {ElementAttributeInput | ElementAttribute} [attr]
- * @property {RawJsElementCollection | null} [add]
+ * @property {JsElementAttributeCollection | null} [add]
  * @property {JsEvents | null} [event]
  * @property {Record<string, EventListener>} [addEventListener]
  */
-/** @typedef {Record<string, JsElementData> | JsElementData[]} RawJsElementCollection */
+/** @typedef {Record<string, JsElementAttribute> | JsElementAttribute[]} JsElementAttributeCollection */
 /** 
  * @class ElementAttribute
  * @classdesc Represents the attributes of an HTML element.
@@ -76,7 +76,7 @@ class ElementManager{
 
 	/**
 	 * @param {JsElementType} parent - The parent element to which the new element will be added.
-	 * @param {JsElementData} dta - The data for the new element.
+	 * @param {JsElementAttribute} dta - The data for the new element.
 	 */
 	constructor(parent,dta){
 		/** @param {JsElementType} parent @param {string} idn @param {JsElementType} element @param {HTMLElement} obj @param {HTMLElement | null} child @returns {DataElement}*/
@@ -206,7 +206,7 @@ class ElementManager{
 	 * @static
 	 * @param {JsElementType} jsElement
 	 * @param {DataElement} jsData 
-	 * @param {JsElementData} jsAttribute 
+	 * @param {JsElementAttribute} jsAttribute 
 	 * @param {string | null} subType
 	 * @param {Record<string,number> | null} adjustProperty Adjustment properties for the element attributes.
 	 */

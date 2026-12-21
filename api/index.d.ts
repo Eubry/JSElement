@@ -9,7 +9,7 @@ export {
 export type {
     AttributeCollection,
     ElementAttributeInput,
-    JsElementData
+    JsElementAttribute
 } from '../creator/creator_mgr.js';
 export type { JsTag, JsPanel, JsButton } from '../element/element_type.js';
 export type {

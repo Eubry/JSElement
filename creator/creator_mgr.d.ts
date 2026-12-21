@@ -5,12 +5,12 @@ import type { JsElementType } from '../element/element_type.js';
 type AttributeCollection = Record<string, unknown>;
 type ElementAttributeInput = Partial<ElementAttribute> & AttributeCollection;
 /** Represents attributes for a JavaScript element, including its ID, type, tag, attributes, additional elements, events, and event listeners. */
-type JsElementData = {
+type JsElementAttribute = {
     id?: string,
     type: string,
     tag?: string|null,
     attr?: ElementAttributeInput | ElementAttribute,
-    add?: RawJsElementCollection | null,
+    add?: JsElementAttributeCollection | null,
     event?: JsEvents | null,
     addEventListener?: Record<string, EventListener>
 };
@@ -31,13 +31,13 @@ declare class ElementAttribute extends Object {
 }
 
 /** Represents a raw collection of JavaScript element data, which can be either a collection or an array of data objects.*/
-type RawJsElementCollection = Record<string, JsElementData> | JsElementData[];
+type JsElementAttributeCollection = Record<string, JsElementAttribute> | JsElementAttribute[];
 
 /** Provides methods to create new HTML elements and set their properties for handling the HTML object.*/
 declare class ElementManager {
-    constructor(parent: JsElementType, dta: JsElementData);
+    constructor(parent: JsElementType, dta: JsElementAttribute);
     /** Method to check and set properties for a JavaScript element based on the provided data.*/
-    static chkProperty(jsElement: JsElementType, jsData: DataElement, jsAttribute: JsElementData, subType: string | null, adjustProperty?: Record<string, number> | null): void;
+    static chkProperty(jsElement: JsElementType, jsData: DataElement, jsAttribute: JsElementAttribute, subType: string | null, adjustProperty?: Record<string, number> | null): void;
     /** Method to set HTML attributes for an HTML element based on the provided property collection.*/
     static setSet(element: HTMLElement, property: AttributeCollection | null): void;
     /** Method to set HTML attributes into an HTMLElement */
@@ -45,8 +45,8 @@ declare class ElementManager {
 }
 
 export type {
-    JsElementData,
-    RawJsElementCollection,
+    JsElementAttribute,
+    JsElementAttributeCollection,
     AttributeCollection,
     ElementAttributeInput
 };

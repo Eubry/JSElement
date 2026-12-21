@@ -1,4 +1,4 @@
-import { RawJsElementCollection } from '../creator/creator_mgr.js';
+import { JsElementAttributeCollection } from '../creator/creator_mgr.js';
 import EventElement from '../event/event.js';
 import type {
     JsElementType,
@@ -21,7 +21,7 @@ declare class JsBase {
 /** Represents a container for JsElement instances. */
 declare class JsContainer extends JsBase {
     /** Adds a new child element to this container. */
-    add(element: RawJsElementCollection): void;
+    add(element: JsElementAttributeCollection): void;
     /** Gets the collection of child elements in this container. */
     readonly c: JsElementCollection | null;
     /** Gets the collection of buttons in this container. */

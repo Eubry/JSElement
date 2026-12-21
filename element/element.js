@@ -3,7 +3,7 @@ import ElementManager from '../creator/creator_mgr.js'
 import EventElement from '../event/event.js'
 /**
  * @import { JsElementType, JsElementCollection, JsButtonCollection } from './element_type.js'
- * @import { RawJsElementCollection } from '../creator/creator_mgr.js'
+ * @import { JsElementAttributeCollection } from '../creator/creator_mgr.js'
  */
 
 class JsBase{
@@ -57,7 +57,7 @@ class JsContainer extends JsBase{
 	/**
 	 * Adds a child element or elements to this container.
 	 *
-	 * @param {RawJsElementCollection} element - The child element(s) to add.
+	 * @param {JsElementAttributeCollection} element - The child element(s) to add.
 	 */
 	add(element){
 		if(is.Array(element)){

@@ -132,13 +132,13 @@ exports for the element classes:
 
 ```js
 import "../lib/JSElement/main.js";
-/** @import { JsPanel, JsButton, JsElementData } from "../lib/JSElement/main.js" */
+/** @import { JsPanel, JsButton, JsElementAttribute } from "../lib/JSElement/main.js" */
 
 const candidate = Com.body.c?.app;
 /** @type {JsPanel | undefined} */
 const root = is.JsPanel(candidate) ? candidate : undefined;
 
-/** @type {JsElementData} */
+/** @type {JsElementAttribute} */
 const definition = {
 	type: "jsbutton",
 	attr: {
@@ -155,7 +155,7 @@ import "../lib/JSElement/main.js";
 import type {
 	JsPanel,
 	JsButton,
-	JsElementData
+	JsElementAttribute
 } from "../lib/JSElement/main.js";
 
 const candidate = Com.body.c?.app;
@@ -181,7 +181,7 @@ The public type exports are:
 - `EventCollection`
 - `AttributeCollection`
 - `ElementAttributeInput`
-- `JsElementData`
+- `JsElementAttribute`
 - `JsTag`
 - `JsPanel`
 - `JsButton`
