@@ -35,7 +35,9 @@ Supported known properties include:
 - `style`
 
 Additional enumerable properties are preserved. A truthy `innerHTML` value is
-discarded.
+discarded. The constructor deletes truthy recognized fields, any string `type`,
+and a truthy `innerHTML` from the supplied object, so callers should pass an
+object they do not intend to reuse.
 
 ### Type exports
 
@@ -71,12 +73,12 @@ Important inherited members:
 | `add(definitions)` | `void` | Adds one or more children to the container. |
 | `c` | `JsElementCollection \| null` | Named regular and panel children. |
 | `btn` | `JsButtonCollection \| null` | Named button children. |
-| `body` | `HTMLElement \| null` | Native element. |
+| `body` | `HTMLElement \| null` | Native `document.body` element. |
 | `set` | controller | Access to attribute, event, and action methods. |
 | `parent` | `JsElementType \| null` | Wrapped parent. |
 | `type` | `string \| null` | Original JSElement type. |
 | `subtype` | `string \| null` | Optional subtype, commonly a button subtype. |
-| `del()` | `boolean` | Removes and unregisters the wrapped element. |
+| `del()` | `boolean` | Removes and unregisters the wrapped element; a parent's collection reference remains. |
 
 #### `Com.Style`
 
@@ -280,6 +282,10 @@ get value(): string
 set value(value: string)
 static cast(value: JsElementType): JsButton
 ```
+
+For a button, `body` is the inner `<div>` that stores the displayed value. The
+button's outer wrapper is the target used internally by `.set.attr`, managed
+events, and direct listener methods.
 
 ## Controllers
 

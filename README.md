@@ -249,6 +249,6 @@ npm run types:emit
 npm run check:types
 ```
 
-The library is intentionally separated from `src/`: changes to the reusable
-library belong in `lib/JSElement`, while application-specific code belongs in
-`src/` or `data/`.
+The library is intentionally separated from the Electron application: reusable
+changes belong in `lib/JSElement`, while application renderer code belongs in
+`main/src/` or `main/data/`.

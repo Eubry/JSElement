@@ -102,7 +102,10 @@ shell?.body;
 - `parent` is the JSElement parent.
 - `type` is the original definition type, such as `jspanel` or `div`.
 - `subtype` is used by buttons for the custom button type.
-- `body` is the associated native `HTMLElement`.
+- `body` is the native element associated with the wrapper. For `JsTag` and
+  `JsPanel`, it is the container element. For `JsButton`, it is the inner
+  label/value element; attribute, style, and event operations still target the
+  button's outer wrapper.
 
 Use the global guards before narrowing a value:
 
@@ -159,7 +162,9 @@ const attributes = new ElementAttribute({
 });
 ```
 
-Pass a fresh attributes object when creating an `ElementAttribute`.
+The constructor consumes truthy recognized fields (and any string `type`) from
+the supplied object. Pass a fresh attributes object when creating an
+`ElementAttribute`.
 
 ## Register and activate events
 
@@ -311,8 +316,9 @@ const removed = shell?.del();
 ```
 
 `del()` removes the native element, clears its event-controller association,
-and removes the wrapper from the internal storage map. It returns a boolean
-status from the element API.
+and removes the wrapper from the internal storage map. It does not currently
+remove the wrapper reference from its parent's `.c` or `.btn` collection. The
+method returns a boolean status from the element API.
 
 ## Troubleshooting
 
