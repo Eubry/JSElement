@@ -12,7 +12,12 @@ export * from './api/index.js';
 Com.Container = ContainerManager;
 /** Style manager instance. */
 Com.Style = new StyleManager();
-/** body element as a JsTag. */
+/** 
+ * JsTag representing the body element.
+ * @example
+ * body.add({container:{id:'container', type:'div', attr:{className:'m_container'}}});
+ * const wstd = (body.c?.container)??null;
+ */
 Com.Body = new JsTag(document.body);
 /** JS Element types. */
 Com.Element = { JsTag, JsPanel, JsButton };
