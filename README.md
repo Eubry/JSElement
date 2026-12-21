@@ -242,6 +242,7 @@ const transparent = window.rgba(30, 40, 50, 0.5);
 
 - [Usage guide](./docs/usage.md)
 - [API reference](./docs/api.md)
+- [Release process](./RELEASING.md)
 
 ## Development
 

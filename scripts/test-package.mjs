@@ -30,6 +30,7 @@ try {
 		"CHANGELOG.md",
 		"LICENSE",
 		"README.md",
+		"RELEASING.md",
 		"SECURITY.md",
 		"main.js",
 		"main.d.ts",

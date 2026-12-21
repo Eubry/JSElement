@@ -1,0 +1,38 @@
+name: Changeset status
+
+on:
+  pull_request_target:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+
+jobs:
+  status:
+    name: Generate changeset status
+    if: ${{ !startsWith(github.head_ref, 'changeset-release/') }}
+    runs-on: ubuntu-latest
+    outputs:
+      comment-body: ${{ steps.status.outputs.comment-body }}
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Generate status comment
+        id: status
+        uses: changesets/action/pr-status@v2.2.0
+
+  comment:
+    name: Update changeset comment
+    needs: status
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Update pull request comment
+        uses: changesets/action/pr-comment@v2.2.0
+        with:
+          body: ${{ needs.status.outputs.comment-body }}

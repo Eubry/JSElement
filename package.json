@@ -51,6 +51,7 @@
     "event/",
     "style/",
     "README.md",
+    "RELEASING.md",
     "LICENSE",
     "CHANGELOG.md",
     "SECURITY.md"
@@ -59,7 +60,7 @@
     "access": "public"
   },
   "scripts": {
-    "check": "npm run check:types && npm test && npm run test:types && npm run test:package && npm run pack:check",
+    "check": "npm run check:types && npm test && npm run test:types && npm run test:package && node scripts/test-release.mjs && npm run pack:check",
     "check:types": "tsc --noEmit -p tsconfig.json && node scripts/check-types.mjs --scope=. && node scripts/check-declarations.mjs --scope=.",
     "check:declarations": "node scripts/check-declarations.mjs --scope=.",
     "types:emit": "node scripts/emit-declarations.mjs && npm run check:types",
@@ -75,6 +76,7 @@
     "prepublishOnly": "npm run check"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
     "happy-dom": "^21.0.4",
     "typescript": "^5.9.3",
