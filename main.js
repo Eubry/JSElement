@@ -8,10 +8,13 @@ export * from './api/index.js';
  * @import { DataElement, DataEvent } from './container/container_mgr.js';
  * @import { ElementAttribute } from './creator/creator_mgr.js';
  */
-
+/** Container manager class. Provides access to container-related functionality. */
 Com.Container = ContainerManager;
+/** Style manager instance. */
 Com.Style = new StyleManager();
+/** body element as a JsTag. */
 Com.Body = new JsTag(document.body);
+/** JS Element types. */
 Com.Element = { JsTag, JsPanel, JsButton };
 
 /** Checks if the given object is a JsTag. @param {unknown} object @returns {object is JsTag} */
