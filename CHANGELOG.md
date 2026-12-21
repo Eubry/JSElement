@@ -11,6 +11,12 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - Standalone package validation, consumer tests, and automated packaging checks.
 
+## 1.0.0-beta.1
+
+### Patch Changes
+
+- [`afdafe1`](https://github.com/Eubry/JSElement/commit/afdafe10864dae3d154ecf02d82f1c803ce44cc07ecf6e437da7174e2c24c0ab) Thanks [@Eubry](https://github.com/Eubry)! - Prepare the first public prerelease with the standalone package, validated TypeScript declarations, browser tests, and automated release workflow.
+
 ## 1.0.0 - 2026-12-21
 
 ### Added
