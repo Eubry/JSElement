@@ -1,6 +1,6 @@
 {
   "name": "@eubry/jselement",
-  "version": "1.0.0-beta.2",
+  "version": "1.0.0-beta.3",
   "description": "Browser and Electron-renderer library for declarative DOM element, event, and style management.",
   "author": "Eubry Gomez",
   "license": "MIT",
