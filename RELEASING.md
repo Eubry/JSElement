@@ -50,6 +50,10 @@ under a new npm name.
    npm run version-packages
    ```
 
+   This command synchronizes `package.json` and all package-lock root version
+   fields after Changesets runs. Do not replace it with `changeset version`
+   directly.
+
    This verified sequence produces `1.0.0-beta.1`.
 
 5. Review the generated version, changelog, and package contents:
