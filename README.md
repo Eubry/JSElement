@@ -254,8 +254,13 @@ From the repository root:
 ```powershell
 npm ci
 npm run check
+npm audit --audit-level=high
 npm run watch
 ```
+
+Development requires Node.js 22.12 or newer, matching the package's `engines`
+requirement. The validation workflow runs the same `npm ci` and `npm run check`
+steps on Node 22 across Linux and Windows.
 
 Declaration generation remains available through:
 
@@ -264,4 +269,5 @@ npm run types:emit
 ```
 
 The complete package validation runs type and declaration checks, DOM tests,
-an external package consumer test, and `npm pack --dry-run`.
+an external package consumer test, release metadata guard, and
+`npm pack --dry-run`.
