@@ -26,7 +26,6 @@ Com.Style = new StyleManager();
  * const wstd = (body.c?.container)??null;
  */
 Com.Body = new JsTag(document.body);
-
 /** JS Element types. */
 Com.Element = { JsTag, JsPanel, JsButton };
 /** Checks if the given object is a JsTag. @param {unknown} object @returns {object is JsTag} */
