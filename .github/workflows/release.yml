@@ -5,6 +5,12 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      promote_latest:
+        description: Promote the current published prerelease to latest
+        required: true
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -14,6 +20,7 @@ concurrency:
 jobs:
   select-mode:
     name: Select release mode
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.promote_latest == false }}
     runs-on: ubuntu-latest
     outputs:
       mode: ${{ steps.select-mode.outputs.mode }}
@@ -138,8 +145,41 @@ jobs:
         run: npm ci
 
       - name: Publish package
+        id: publish-package
         uses: changesets/action/publish@v2.2.0
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
           create-github-releases: true
           push-git-tags: true
+
+      - name: Promote active prerelease to latest
+        if: ${{ steps.publish-package.outputs.published == 'true' }}
+        run: npm run promote:latest
+
+  promote-latest:
+    name: Promote current prerelease to latest
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.promote_latest }}
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Install npm with trusted-publishing support
+        run: npm install --global npm@11.21.3
+
+      - name: Promote active prerelease to latest
+        run: npm run promote:latest

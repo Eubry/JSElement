@@ -55,11 +55,13 @@ dynamically, wait until `document.body` exists.
 ## Reuse in another project
 
 JSElement is published on npm. While the project remains in Changesets beta
-mode, install the active prerelease line explicitly:
+mode, the active prerelease is also the default npm release:
 
 ```powershell
-npm install @eubry/jselement@beta
+npm install @eubry/jselement
 ```
+
+Use `npm install @eubry/jselement@beta` to select the beta channel explicitly.
 
 For local development, install the adjacent repository by path:
 

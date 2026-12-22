@@ -5,10 +5,11 @@
 `@eubry/jselement` is published on npm. The package bootstrap and the
 workflow-originated trusted-publishing validation are complete.
 
-The repository remains in Changesets prerelease mode with the `beta` tag. As
-of 2026-12-22, npm's `beta` dist-tag points to `1.0.0-beta.2`, while `latest`
-still points to `1.0.0-beta.1`. Treat changes to `latest` as a separate,
-explicit dist-tag decision; prerelease publication does not move it.
+The repository remains in Changesets prerelease mode with the `beta` tag.
+During prerelease mode, the release workflow publishes to `beta` and then
+promotes the same version to `latest`. This keeps the npm package page and an
+unqualified install aligned with the active beta until the first stable
+release.
 
 Releases now use GitHub Actions OpenID Connect and do not need an `NPM_TOKEN`.
 The `release.yml` run following merge of the `1.0.0-beta.2` version pull
@@ -86,10 +87,14 @@ trusted publisher:
 | Repository | `JSElement` |
 | Workflow filename | `release.yml` |
 | Environment | `npm` |
-| Publish permission | Allow direct `npm publish` |
+| Allowed actions | Allow direct `npm publish` and `npm dist-tag` management |
 
 The values are case-sensitive. The workflow filename is only `release.yml`, not
 `.github/workflows/release.yml`.
+
+Both allowed actions are required. If the trusted publisher predates dist-tag
+support and the connection cannot be edited, remove it and recreate it with
+the same values above and both actions selected.
 
 The required validation publication is complete. If a pending trusted publisher
 is created again, it must complete a successful `release.yml` publication
@@ -119,10 +124,11 @@ Every push to `main` runs the release workflow:
 2. If changesets exist, `version` creates or updates the version pull request.
 3. When that PR is merged, `pack` validates and packages the release.
 4. `publish` waits for the `npm` environment as configured, uses OIDC to
-   publish, creates the git tag, and creates the GitHub release.
+   publish, creates the git tag, creates the GitHub release, and promotes an
+   active prerelease to `latest`.
 
-The publish job is the only job with `id-token: write`. It does not use
-`NPM_TOKEN`.
+The publish and manual promotion jobs are the only jobs with
+`id-token: write`. Neither uses `NPM_TOKEN`.
 
 ## Routine release
 
@@ -137,8 +143,8 @@ The publish job is the only job with `id-token: write`. It does not use
 4. Merge the feature pull request after CI passes.
 5. Review and merge the Changesets version pull request.
 6. Approve the `npm` environment deployment when prompted.
-7. Confirm npm's expected dist-tag moved. During beta mode, this should be
-   `beta`; do not repoint `latest` without an explicit release decision.
+7. Confirm both `beta` and `latest` point to the published prerelease. A stable
+   release moves `latest` through the normal npm publish.
 
 ## Prerelease lifecycle
 
@@ -167,6 +173,19 @@ the Electron consumer.
 - If npm reports that a publisher is pending after a successful workflow
   publication, inspect the package's trusted-publisher settings directly
   before publishing anything else.
+- If `latest` is stale after an earlier prerelease publication, open the
+  **Release** workflow's manual run dialog, select **Promote the current
+  published prerelease to latest**, and approve the `npm` deployment. The job
+  verifies that `beta` already points to the checked-out package version
+  before changing `latest`. The package owner can perform the same guarded
+  repair from a trusted local machine without republishing:
+
+  ```powershell
+  npm login
+  npm run promote:latest
+  ```
+
+  Local authentication still requires the package's configured 2FA.
 - If recreating a package, complete the historical bootstrap before relying
   on trusted publishing.
 - Never add an `NPM_TOKEN` fallback to this workflow.

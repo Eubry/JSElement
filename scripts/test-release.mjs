@@ -7,6 +7,7 @@ const changesetConfig = JSON.parse(
 	readFileSync(".changeset/config.json", "utf8"),
 );
 const formatter = changesetConfig.changelog;
+const { planLatestPromotion } = await import("./promote-latest.mjs");
 if (typeof formatter !== "string") {
 	throw new Error("Changesets must use a resolvable local changelog formatter.");
 }
@@ -40,6 +41,50 @@ if (
 	throw new Error(
 		"The version-packages script must synchronize package-lock.json.",
 	);
+}
+if (
+	packageJson.scripts?.["promote:latest"] !==
+	"node scripts/promote-latest.mjs"
+) {
+	throw new Error(
+		"The promote:latest script must use the dist-tag promotion helper.",
+	);
+}
+
+const promotionPackage = {
+	name: "@eubry/jselement",
+	version: "1.0.0-beta.3",
+};
+const promotionState = { mode: "pre", tag: "beta" };
+if (
+	planLatestPromotion(promotionPackage, promotionState, {
+		latest: "1.0.0-beta.1",
+		beta: "1.0.0-beta.3",
+	}) !== "@eubry/jselement@1.0.0-beta.3"
+) {
+	throw new Error("Release promotion must target the active prerelease.");
+}
+if (
+	planLatestPromotion(promotionPackage, promotionState, {
+		latest: "1.0.0-beta.3",
+		beta: "1.0.0-beta.3",
+	}) !== null
+) {
+	throw new Error("An already-promoted prerelease must be a no-op.");
+}
+try {
+	planLatestPromotion(promotionPackage, promotionState, {
+		latest: "1.0.0-beta.1",
+		beta: "1.0.0-beta.2",
+	});
+	throw new Error("A mismatched prerelease unexpectedly passed validation.");
+} catch (error) {
+	if (
+		!(error instanceof Error) ||
+		!error.message.startsWith("Refusing to promote")
+	) {
+		throw error;
+	}
 }
 
 const prereleaseTag = /^\d+\.\d+\.\d+-([0-9A-Za-z-]+)/.exec(
@@ -82,6 +127,7 @@ if (existsSync(preFile)) {
 for (const file of [
 	".github/workflows/release.yml",
 	".github/workflows/changeset-status.yml",
+	"scripts/promote-latest.mjs",
 	"RELEASING.md",
 ]) {
 	if (!existsSync(resolve(file))) {
@@ -98,6 +144,20 @@ if (!releaseWorkflow.includes("id-token: write")) {
 }
 if (/NPM_TOKEN|NODE_AUTH_TOKEN/.test(releaseWorkflow)) {
 	throw new Error("Release workflow must not contain an npm token reference.");
+}
+if (
+	!releaseWorkflow.includes("promote_latest") ||
+	!releaseWorkflow.includes("npm run promote:latest")
+) {
+	throw new Error(
+		"Release workflow must support promoting the active prerelease to latest.",
+	);
+}
+const releasing = readFileSync("RELEASING.md", "utf8");
+if (!releasing.includes("`npm dist-tag` management")) {
+	throw new Error(
+		"Release documentation must require npm dist-tag trusted-publisher access.",
+	);
 }
 
 console.log(
