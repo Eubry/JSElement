@@ -11,6 +11,14 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - Standalone package validation, consumer tests, and automated packaging checks.
 
+## 1.0.0-beta.3
+
+### Patch Changes
+
+- a271fa3: Refresh package and release documentation after successful trusted publishing.
+- beb74f6: chore: update README for npm beta version and bump version to 1.0.0-beta.2 in package-lock
+- 03363e9: Keep the package version, lockfile metadata, and README dist-tag badge synchronized during Changesets versioning.
+
 ## 1.0.0-beta.2
 
 ### Patch Changes
