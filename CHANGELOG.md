@@ -11,6 +11,13 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - Standalone package validation, consumer tests, and automated packaging checks.
 
+## 1.0.0-beta.2
+
+### Patch Changes
+
+- 6d9c92d: Correct the published documentation to show prerelease versions dynamically and mark the first public prerelease with `@since` metadata.
+- 6d9c92d: Validate trusted npm publishing through the GitHub release workflow.
+
 ## 1.0.0-beta.1
 
 ### Added
