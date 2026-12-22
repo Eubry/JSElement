@@ -54,15 +54,14 @@ dynamically, wait until `document.body` exists.
 
 ## Reuse in another project
 
-After publication, install the package from npm:
+JSElement is published on npm. While the project remains in Changesets beta
+mode, install the active prerelease line explicitly:
 
 ```powershell
-npm install @eubry/jselement
+npm install @eubry/jselement@beta
 ```
 
-The package is currently marked private while release automation and package
-publication are prepared. For local development, install the adjacent
-repository by path:
+For local development, install the adjacent repository by path:
 
 ```powershell
 npm install ../JSElement

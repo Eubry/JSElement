@@ -2,18 +2,27 @@
 
 ## Current state
 
-The repository is prepared for trusted publishing, but the package is still
-marked `"private": true` and `@eubry/jselement` does not yet exist on npm.
+`@eubry/jselement` is published on npm. The package bootstrap and the
+workflow-originated trusted-publishing validation are complete.
 
-The first public version requires a one-time npm bootstrap. Later releases use
-GitHub Actions OpenID Connect and do not need an `NPM_TOKEN`.
+The repository remains in Changesets prerelease mode with the `beta` tag. As
+of 2026-12-22, npm's `beta` dist-tag points to `1.0.0-beta.2`, while `latest`
+still points to `1.0.0-beta.1`. Treat changes to `latest` as a separate,
+explicit dist-tag decision; prerelease publication does not move it.
 
-The GitHub repository is currently private. npm trusted publishing still works
-from a private GitHub repository, but npm provenance attestations are not
-generated for private source repositories. Make the repository public before the
-first trusted publication if public provenance is required.
+Releases now use GitHub Actions OpenID Connect and do not need an `NPM_TOKEN`.
+The `release.yml` run following merge of the `1.0.0-beta.2` version pull
+request successfully published the package and created the git tag. That
+workflow publication satisfied npm's trusted-publisher validation requirement.
 
-## One-time npm bootstrap
+If the GitHub repository remains private, trusted publishing still works, but
+npm provenance attestations are not generated for private source repositories.
+
+## Historical one-time npm bootstrap
+
+The bootstrap is complete and must not be repeated for the existing package.
+Keep these steps as recovery notes if the package ever has to be recreated
+under a new npm name.
 
 1. Enable two-factor authentication on the npm account that owns the `@eubry`
    scope.
@@ -24,7 +33,7 @@ first trusted publication if public provenance is required.
    npm whoami
    ```
 
-3. During Phase 4 step 3, remove `"private": true` and set the unpublished
+3. On an unpublished package checkout, remove `"private": true` and set the
    prerelease base:
 
    ```powershell
@@ -59,10 +68,13 @@ first trusted publication if public provenance is required.
    The npm account owner must complete the 2FA prompt. This first publication
    creates the package page so a trusted publisher can be configured.
 
-## Configure npm trusted publishing
+## npm trusted publishing
 
-After the initial package exists, open the package settings on npmjs.com and
-add a **GitHub Actions** trusted publisher with these exact values:
+The package already has a trusted publisher configured. Use these values to
+audit or recreate the configuration:
+
+Open the package settings on npmjs.com and inspect the **GitHub Actions**
+trusted publisher:
 
 | Setting | Value |
 | --- | --- |
@@ -75,23 +87,25 @@ add a **GitHub Actions** trusted publisher with these exact values:
 The values are case-sensitive. The workflow filename is only `release.yml`, not
 `.github/workflows/release.yml`.
 
-After the trusted publisher is created, it must complete a successful workflow
-publication within two days or npm expires the configuration. Prepare the next
-beta release before configuring it if necessary.
+The required validation publication is complete. If a pending trusted publisher
+is created again, it must complete a successful `release.yml` publication
+within npm's validation window. Do not replace the publisher values to fix a
+workflow failure; first verify the repository, workflow, environment, and
+OIDC permissions.
 
 ## Configure the GitHub environment
 
-1. Open repository **Settings > Environments**.
-2. Create an environment named `npm`.
-3. Add required reviewers for production publication.
-4. Optionally protect environment deployments to the `main` branch and release
+1. Open repository **Settings > Environments** and inspect the `npm`
+   environment referenced by `release.yml`.
+2. Keep the required reviewers configured for the desired human approval gate.
+3. Optionally protect environment deployments to the `main` branch and release
    tags.
 
 Under **Settings > Actions > General**, enable **Allow GitHub Actions to create
 and approve pull requests**. This is required for the Changesets version PR.
 
-After one successful trusted publication, update npm publishing access to
-require 2FA and disallow traditional tokens.
+After the successful trusted publication, verify npm publishing access still
+requires 2FA and does not rely on a traditional automation token.
 
 ## Automated release flow
 
@@ -100,7 +114,8 @@ Every push to `main` runs the release workflow:
 1. `select-mode` detects pending changesets.
 2. If changesets exist, `version` creates or updates the version pull request.
 3. When that PR is merged, `pack` validates and packages the release.
-4. `publish` uses OIDC to publish, create tags, and create GitHub releases.
+4. `publish` waits for the `npm` environment as configured, uses OIDC to
+   publish, creates the git tag, and creates the GitHub release.
 
 The publish job is the only job with `id-token: write`. It does not use
 `NPM_TOKEN`.
@@ -118,6 +133,8 @@ The publish job is the only job with `id-token: write`. It does not use
 4. Merge the feature pull request after CI passes.
 5. Review and merge the Changesets version pull request.
 6. Approve the `npm` environment deployment when prompted.
+7. Confirm npm's expected dist-tag moved. During beta mode, this should be
+   `beta`; do not repoint `latest` without an explicit release decision.
 
 ## Prerelease lifecycle
 
@@ -143,6 +160,9 @@ the Electron consumer.
   approve pull requests.
 - If npm reports `ENEEDAUTH`, verify the trusted publisher owner, repository,
   workflow filename, and environment values.
-- If the package is new, complete the one-time npm bootstrap before relying on
-  trusted publishing.
+- If npm reports that a publisher is pending after a successful workflow
+  publication, inspect the package's trusted-publisher settings directly
+  before publishing anything else.
+- If recreating a package, complete the historical bootstrap before relying
+  on trusted publishing.
 - Never add an `NPM_TOKEN` fallback to this workflow.
