@@ -2,16 +2,22 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { resolveNpmInvocation } from "./npm-command.mjs";
 
 const packageJson = JSON.parse(readFileSync("package.json", "utf8"));
 const prePath = ".changeset/pre.json";
-const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
 
 function readDistTags() {
+	const npm = resolveNpmInvocation([
+		"view",
+		packageJson.name,
+		"dist-tags",
+		"--json",
+	]);
 	return JSON.parse(
 		execFileSync(
-			npmCommand,
-			["view", packageJson.name, "dist-tags", "--json"],
+			npm.command,
+			npm.arguments,
 			{
 				encoding: "utf8",
 				stdio: ["ignore", "pipe", "inherit"],
@@ -71,16 +77,13 @@ function promoteLatest() {
 		return;
 	}
 
-	execFileSync(
-		npmCommand,
-		[
-			"dist-tag",
-			"add",
-			packageSpec,
-			"latest",
-		],
-		{ stdio: "inherit" },
-	);
+	const npm = resolveNpmInvocation([
+		"dist-tag",
+		"add",
+		packageSpec,
+		"latest",
+	]);
+	execFileSync(npm.command, npm.arguments, { stdio: "inherit" });
 
 	const promotedTags = readDistTags();
 	if (promotedTags.latest !== packageJson.version) {

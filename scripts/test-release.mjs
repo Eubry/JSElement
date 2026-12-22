@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { resolveNpmInvocation } from "./npm-command.mjs";
 
 const packageJson = JSON.parse(readFileSync("package.json", "utf8"));
 const packageLock = JSON.parse(readFileSync("package-lock.json", "utf8"));
@@ -8,6 +9,36 @@ const changesetConfig = JSON.parse(
 );
 const formatter = changesetConfig.changelog;
 const { planLatestPromotion } = await import("./promote-latest.mjs");
+const windowsNode = "C:\\Program Files\\nodejs\\node.exe";
+const windowsNpmCli =
+	"C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js";
+const windowsNpmInvocation = resolveNpmInvocation(["--version"], {
+	nodeExecutable: windowsNode,
+	npmExecPath: windowsNpmCli,
+	platform: "win32",
+});
+if (
+	windowsNpmInvocation.command !== windowsNode ||
+	JSON.stringify(windowsNpmInvocation.arguments) !==
+		JSON.stringify([windowsNpmCli, "--version"])
+) {
+	throw new Error(
+		"Windows npm invocation must run the JavaScript CLI through Node.",
+	);
+}
+const adjacentNpmInvocation = resolveNpmInvocation(["--version"], {
+	fileExists: (file) => file === windowsNpmCli,
+	nodeExecutable: windowsNode,
+	npmExecPath: "",
+	path: "",
+	platform: "win32",
+});
+if (
+	adjacentNpmInvocation.command !== windowsNode ||
+	adjacentNpmInvocation.arguments[0] !== windowsNpmCli
+) {
+	throw new Error("Windows npm invocation must resolve npm beside Node.");
+}
 if (typeof formatter !== "string") {
 	throw new Error("Changesets must use a resolvable local changelog formatter.");
 }

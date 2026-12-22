@@ -10,6 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveNpmInvocation } from "./npm-command.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const temporaryRoot = mkdtempSync(join(tmpdir(), "jselement-package-"));
@@ -144,12 +145,11 @@ try {
 }
 
 function run(command, arguments_, cwd) {
-	const usesNpmCli = command === "npm" && Boolean(process.env.npm_execpath);
-	const executable = usesNpmCli ? process.execPath : command;
-	const commandArguments = usesNpmCli
-		? [process.env.npm_execpath, ...arguments_]
-		: arguments_;
-	const result = spawnSync(executable, commandArguments, {
+	const invocation =
+		command === "npm"
+			? resolveNpmInvocation(arguments_)
+			: { command, arguments: arguments_ };
+	const result = spawnSync(invocation.command, invocation.arguments, {
 		cwd,
 		encoding: "utf8",
 		shell: false,
