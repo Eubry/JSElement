@@ -11,6 +11,12 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - Standalone package validation, consumer tests, and automated packaging checks.
 
+## 1.0.0-beta.4
+
+### Patch Changes
+
+- 7644566: chore: Updated documentation realease
+
 ## 1.0.0-beta.3
 
 ### Patch Changes
