@@ -3,7 +3,7 @@
  * @module JSElement/main
  * @description Installs the global API and re-exports the supported module API.
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 // @ts-check
 import './com/com.js';

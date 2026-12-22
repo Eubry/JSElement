@@ -3,7 +3,7 @@
  * @module JSElement/element-type
  * @description Defines button, panel, and generic tag wrappers.
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 import { strgElem } from '../container/container_mgr.js';
 import { JsBase, JsContainer } from './element.js';
@@ -19,7 +19,7 @@ import EventAction from '../event/eventaction.js';
  * Represents a managed button wrapper with value and state actions.
  *
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 class JsButton extends JsBase{
 	constructor(){super();}
@@ -75,7 +75,7 @@ class JsButton extends JsBase{
  * Represents a container panel in the JSElement tree.
  *
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 class JsPanel extends JsContainer{
 	constructor(){super();}
@@ -93,7 +93,7 @@ class JsPanel extends JsContainer{
  * Represents a generic DOM tag in the JSElement tree.
  *
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 class JsTag extends JsContainer{
 	

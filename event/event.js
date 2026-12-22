@@ -3,7 +3,7 @@
  * @module JSElement/event
  * @description Connects wrapped elements to named events and DOM mutations.
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 import { strgElem } from '../container/container_mgr.js'
 import { ElementAttribute } from '../creator/creator_mgr.js'
@@ -23,7 +23,7 @@ import addEvent from './addevent.js'
  * Provides event, listener, and attribute operations for a wrapped element.
  *
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 class EventElement{
 

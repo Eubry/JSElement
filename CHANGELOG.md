@@ -13,12 +13,6 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## 1.0.0-beta.1
 
-### Patch Changes
-
-- afdafe1: Prepare the first public prerelease with the standalone package, validated TypeScript declarations, browser tests, and automated release workflow.
-
-## 1.0.0 - 2026-12-21
-
 ### Added
 
 - Public `@eubry/jselement` package entry point.
@@ -26,3 +20,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Declarative element, event, button-state, and style management.
 - TypeScript and JavaScript/JSDoc declarations.
 - Package usage and API documentation.
+
+### Patch Changes
+
+- Prepare the first public prerelease with the standalone package, validated
+  TypeScript declarations, browser tests, and automated release workflow.

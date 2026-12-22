@@ -3,7 +3,7 @@
  * @description Provides classes and methods to manage virtual CSS styles and their mappings.
  * @module JSElement/style
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 import { strgElem } from '../container/container_mgr.js';
 
@@ -54,7 +54,7 @@ const dictProperty={
  * Manages class, ID, tag, custom-property, and inline CSS style data.
  *
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  * @example
  * Com.Style.class({
  *     card: { backgroundColor: "rgba(255,255,255,0.5)" }

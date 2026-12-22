@@ -1,6 +1,6 @@
 /**
  *@author Eubry Gomez
- *@version 1.0.0
+ *@since 1.0.0-beta.1
  *@class CSSStyle
  *@description Class to set properties virtual in a virtual style document. Provides methods to manage and manipulate CSS rules programmatically.
  *@example let cStyle=new CSSStyle();

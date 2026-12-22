@@ -1,9 +1,11 @@
 # JSElement
 
+[![npm version](https://img.shields.io/npm/v/%40eubry%2Fjselement?label=npm)](https://www.npmjs.com/package/@eubry/jselement)
+
 | Metadata | Value |
 | --- | --- |
 | Author | Eubry Gomez |
-| Version | 1.0.0 |
+| Current version | See the npm badge above |
 | Description | Browser and Electron-renderer library for declarative DOM element, event, and style management. |
 
 JSElement is a browser and Electron-renderer library for building and managing

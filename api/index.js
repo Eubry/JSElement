@@ -3,7 +3,7 @@
  * @module JSElement/api
  * @description Re-exports the runtime and type-only API intended for consumers.
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 /**
  * @typedef {import('../element/element_type.js').JsTag} JsTag

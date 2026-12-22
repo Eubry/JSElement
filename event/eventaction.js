@@ -3,7 +3,7 @@
  * @module JSElement/event-action
  * @description Adds enabled, disabled, loading, and dummy states to controls.
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 import EventElement from './event.js';
 import { strgElem } from '../container/container_mgr.js'
@@ -13,7 +13,7 @@ import { strgElem } from '../container/container_mgr.js'
  * Provides state actions for a wrapped JSElement control.
  *
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  * @extends {EventElement}
  */
 class EventAction extends EventElement{

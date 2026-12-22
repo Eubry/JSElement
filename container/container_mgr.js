@@ -3,7 +3,7 @@
  * @module JSElement/container
  * @description Coordinates wrapped elements, event controllers, and shared data.
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 
 /**
@@ -23,7 +23,7 @@
  *
  * @internal
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 class JsItemMapProperty{
     /** @type {{style:Map<StyleManager, CSSStyleParameters>}} */
@@ -36,7 +36,7 @@ class JsItemMapProperty{
  *
  * @internal
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  * @extends {JsItemMapProperty}
 */
 class JsItemMap extends JsItemMapProperty{}
@@ -47,7 +47,7 @@ const gbdta= new JsItemMap();
  *
  * @internal
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 class DataEventAttribute{
     /** @type {string | null} */current=null;
@@ -65,7 +65,7 @@ class DataEventAttribute{
  * Stores named event handlers and the currently active event set.
  *
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  * @extends {DataEventAttribute}
 */
 class DataEvent extends DataEventAttribute{
@@ -87,7 +87,7 @@ class DataEvent extends DataEventAttribute{
  *
  * @internal
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 class DataElementAttribute{
     /** The event controller associated with this element.
@@ -107,7 +107,7 @@ class DataElementAttribute{
  * Manages element metadata, nested data, and named events.
  *
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  * @extends {DataElementAttribute}
 */
 class DataElement extends DataElementAttribute{
@@ -124,7 +124,7 @@ class DataElement extends DataElementAttribute{
  *
  * @internal
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 class StrgTool{
 	constructor(){};
@@ -197,7 +197,7 @@ class StrgTool{
  * Exposes the shared JSElement storage API through `Com.Container`.
  *
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 class ContainerManager extends StrgTool{constructor(){super();}}
 const strgElem = new ContainerManager();

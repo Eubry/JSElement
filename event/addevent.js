@@ -3,7 +3,7 @@
  * @module JSElement/add-event
  * @description Registers, switches, removes, and dispatches managed event sets.
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 /**
  * @import { JsElementType } from '../element/element_type.js'
@@ -18,7 +18,7 @@ import { strgElem } from '../container/container_mgr.js'
  *
  * @internal
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 class addEvent{
 	

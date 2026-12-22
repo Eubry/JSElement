@@ -3,7 +3,7 @@
  * @module JSElement/creator
  * @description Builds wrapped elements and applies their DOM attributes and styles.
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 import { strgElem } from '../container/container_mgr.js';
 import { JsPanel, JsTag, JsButton } from '../element/element_type.js';
@@ -37,7 +37,7 @@ import StyleManager from '../style/style_mgr.js';
  * @class ElementAttribute
  * @description Normalizes attributes, DOM properties, and styles for an element.
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
 */
 class ElementAttribute extends Object{
 	/** @param {AttributeCollection | null | undefined} dta */
@@ -78,7 +78,7 @@ class ElementAttribute extends Object{
  *
  * @class
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 class ElementManager{
 

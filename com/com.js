@@ -3,14 +3,14 @@
  * @module JSElement/com
  * @description Defines the base `is`, `Com`, `rgb`, and `rgba` globals.
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 
 /**
  * Provides the runtime type guards exposed through the global `is` object.
  *
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  * @example
  * is.Number(12);
  * is.Number("Hello");
@@ -53,7 +53,7 @@ class IsProvider{
  * Provides the base object extended with JSElement global members.
  *
  * @author Eubry Gomez
- * @version 1.0.0
+ * @since 1.0.0-beta.1
  */
 class ComProvider{
 	constructor(){}
