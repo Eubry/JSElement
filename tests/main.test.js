@@ -10,6 +10,14 @@ beforeAll(async () => {
 	delete globalThis.rgb;
 	delete globalThis.rgba;
 
+	const injectedStyle=document.createElement("style");
+	injectedStyle.id="injected-netskope-style";
+	injectedStyle.textContent=".injected-only { display: none; }";
+	const applicationStyle=document.createElement("style");
+	applicationStyle.setAttribute("data-jselement-style", "");
+	applicationStyle.textContent=".existing-application-rule { display: block; }";
+	document.head.append(injectedStyle, applicationStyle);
+
 	api = await import("../api/index.js");
 	globalsAfterApi = {
 		is: globalThis.is,
@@ -194,5 +202,17 @@ describe("shared styles", () => {
 		const rule = Com.Style.class("package-audit");
 		expect(rule?.display).toBe("grid");
 		expect(rule?.width).toBe("320px");
+
+		const applicationSheet=document.querySelector("[data-jselement-style]")?.sheet;
+		const injectedSheet=document.querySelector("#injected-netskope-style")?.sheet;
+		const applicationRules=Array.from(applicationSheet?.cssRules??[]);
+		const injectedRules=Array.from(injectedSheet?.cssRules??[]);
+
+		expect(applicationRules.some(
+			(candidate)=>candidate.selectorText===".package-audit"
+		)).toBe(true);
+		expect(injectedRules.some(
+			(candidate)=>candidate.selectorText===".package-audit"
+		)).toBe(false);
 	});
 });

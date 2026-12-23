@@ -62,8 +62,15 @@ const dictProperty={
  */
 class StyleManager{
     constructor(){
+        const styleSheets=Array.from(document.styleSheets);
+        /** @type {HTMLLinkElement | HTMLStyleElement | null} */
+        const managedStyleElement=document.querySelector('[data-jselement-style]');
+        /** @type {CSSStyleSheet | null} */
+        const managedStyleSheet=managedStyleElement?.sheet??styleSheets.find(sheet=>
+            (sheet.href??'').split(/[?#]/)[0].endsWith('/style.css')
+        )??styleSheets[0]??null;
         /** @type {{sheet: CSSStyleSheet | null}| HTMLStyleElement} */
-        let stle={sheet:document.styleSheets?.[0]??null};
+        let stle={sheet:managedStyleSheet};
         /** @type {CSSStyleData | null} */
         let temp_strgObj={
             classes: new Map(),
